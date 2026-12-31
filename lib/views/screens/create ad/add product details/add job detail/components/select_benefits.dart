@@ -1,0 +1,137 @@
+import 'package:classified_marketplace_demo/utils/app_images.dart';
+import 'package:classified_marketplace_demo/views/widgets/custom_text.dart';
+import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
+import 'package:flutter/material.dart';
+import '../../../../../../utils/app_colors.dart';
+import '../../../../../../utils/app_font_sizes.dart';
+import '../../../../../../utils/app_font_weights.dart';
+import '../../../../../../utils/responsive_sizes.dart';
+import '../../../../../widgets/custom_checkbox.dart';
+
+class CreateAdAddJobDetailSelectBenefits extends StatefulWidget {
+  const CreateAdAddJobDetailSelectBenefits({super.key});
+
+  @override
+  State<CreateAdAddJobDetailSelectBenefits> createState() =>
+      _CreateAdAddJobDetailSelectBenefitsState();
+}
+
+class _CreateAdAddJobDetailSelectBenefitsState
+    extends State<CreateAdAddJobDetailSelectBenefits> {
+  ExpansionTileController controller1 = ExpansionTileController();
+  bool isicon = false;
+  List<String> benefits = [
+    'Health Insurance',
+    'Company Visa',
+    'Accommodation',
+    'Commission',
+    'As Per UAE Law',
+    'Other',
+  ];
+  List<bool> languegesSelected = List.generate(6, (index) => false);
+  @override
+  Widget build(BuildContext context) {
+    return ExpansionTile(
+      collapsedShape: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(
+          color: AppColors.textFieldBorderColor,
+          width: 1,
+        ),
+      ),
+      collapsedBackgroundColor: Colors.transparent,
+      shape: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(
+          color: AppColors.textFieldBorderColor,
+          width: 1,
+        ),
+      ),
+      maintainState: true,
+      childrenPadding: const EdgeInsets.only(left: 10, bottom: 10, right: 10),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      expandedAlignment: Alignment.topLeft,
+      trailing: Padding(
+        padding: EdgeInsets.only(right: ResponsiveSize.w * 10),
+        child: TextWidget(
+          text: 'Optional*',
+          color: AppColors.textFieldhintColor,
+          fontSize: AppFontSize.textFieldFontSize,
+          fontWeight: AppFontweight.normal.font,
+        ),
+      ),
+      onExpansionChanged: (bool onexpanded) {
+        setState(() {
+          isicon = onexpanded;
+        });
+      },
+      tilePadding: const EdgeInsets.only(left: 16),
+      clipBehavior: Clip.none,
+      controller: controller1,
+      backgroundColor: Colors.transparent,
+      title: Row(
+        children: [
+          Image.asset(
+            AppAssets.benefits,
+            color: AppColors.primaryColor,
+            height: ResponsiveSize.h * 22,
+          ),
+          12.width,
+          TextWidget(
+            text: 'Benefits',
+            color: languegesSelected.contains(true)
+                ? AppColors.titleColor
+                : AppColors.textFieldhintColor,
+            fontSize: AppFontSize.textFieldFontSize,
+            fontWeight: AppFontweight.medium.font,
+          ),
+        ],
+      ),
+      children: <Widget>[
+        GridView.builder(
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          clipBehavior: Clip.none,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisExtent: ResponsiveSize.h * 40,
+            mainAxisSpacing: ResponsiveSize.w * 0,
+            crossAxisSpacing: ResponsiveSize.w * 10,
+          ),
+          itemCount: benefits.length,
+          itemBuilder: (BuildContext context, int index) {
+            return Row(
+              children: [
+                CustomCheckBox(
+                  checkBoxColor: AppColors.primaryColor,
+                  onPressed: () {
+                    setState(() {
+                      languegesSelected[index] = !languegesSelected[index];
+                    });
+                  },
+                  value: languegesSelected[index] == true ? true : false,
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        languegesSelected[index] = !languegesSelected[index];
+                      });
+                    },
+                    child: TextWidget(
+                      color: AppColors.subtitleColor,
+                      fontSize: AppFontSize.discription,
+                      fontWeight: AppFontweight.normal.font,
+                      text: benefits[index],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
