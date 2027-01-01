@@ -1,0 +1,1 @@
+export 'package:classified_marketplace_demo/localization/app_localizations_delegate.dart';

@@ -1,21 +1,13 @@
-import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
+import 'package:classified_marketplace_demo/utils/app_images.dart';
+import 'package:classified_marketplace_demo/views/widgets/app_state_view.dart';
+import 'package:classified_marketplace_demo/views/widgets/section_header.dart';
 import 'package:flutter/material.dart';
-import '../../../../../utils/app_colors.dart';
-import '../../../../../utils/app_font_sizes.dart';
-import '../../../../../utils/app_font_weights.dart';
-import '../../../../../utils/app_images.dart';
-import '../../../../../utils/responsive_sizes.dart';
-import '../../../../widgets/custom_text.dart';
 import 'components/card.dart';
 
-// ignore: must_be_immutable
 class HomeCommercial extends StatelessWidget {
-  HomeCommercial({super.key});
-  List<String> commercialList = [
-    AppAssets.commercial1,
-    AppAssets.commercial2,
-    AppAssets.commercial3,
-    AppAssets.commercial4,
+  const HomeCommercial({super.key});
+
+  static const List<String> commercialList = <String>[
     AppAssets.commercial1,
     AppAssets.commercial2,
     AppAssets.commercial3,
@@ -25,62 +17,31 @@ class HomeCommercial extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            TextWidget(
-              fontSize: AppFontSize.sectiontitle,
-              color: AppColors.titleColor,
-              fontWeight: AppFontweight.semi_bold.font,
-              text: 'Commerical',
-            ),
-            IconButton(
-              onPressed: () {},
-              icon: Row(
-                children: [
-                  TextWidget(
-                    fontSize: AppFontSize.extraSmalldiscription,
-                    fontWeight: AppFontweight.medium.font,
-                    text: 'Show all',
-                    color: AppColors.primaryColor,
-                  ),
-                  5.width,
-                  Image.asset(
-                    AppAssets.arrowRight,
-                    height: ResponsiveSize.h * 12,
-                    color: AppColors.primaryColor,
-                  ),
-                ],
+        const SectionHeader(title: 'Commercial'),
+        const SizedBox(height: 12),
+        if (commercialList.isEmpty)
+          const AppStateView(
+            state: AppViewState.empty,
+            title: 'No advertisements yet',
+            message: 'No items found',
+          )
+        else
+          SizedBox(
+            height: 170,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const ClampingScrollPhysics(),
+              padding: EdgeInsets.zero,
+              itemCount: commercialList.length,
+              separatorBuilder: (context, index) =>
+                  const SizedBox(width: 12),
+              itemBuilder: (context, index) => HomeCommercialcard(
+                productImage: commercialList[index],
               ),
             ),
-          ],
-        ),
-        5.height,
-        SizedBox(
-          height: ResponsiveSize.h * 190,
-          child: ListView.builder(
-            itemCount: commercialList.length,
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            clipBehavior: Clip.none,
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            itemBuilder: (BuildContext context, int index) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  left: index == 0 ? 0 : ResponsiveSize.w * 15,
-                ),
-                child: GestureDetector(
-                  onTap: () {},
-                  child: HomeCommercialcard(
-                    productImage: commercialList[index],
-                  ),
-                ),
-              );
-            },
           ),
-        ),
       ],
     );
   }

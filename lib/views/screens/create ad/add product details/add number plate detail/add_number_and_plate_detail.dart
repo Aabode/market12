@@ -1,9 +1,10 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:classified_marketplace_demo/utils/app_market.dart';
 import 'package:classified_marketplace_demo/views/screens/bottom%20navigation%20bar/bottom_navbar.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import '../../../../../utils/app_colors.dart';
+import '../../../../../theme/app_colors.dart';
 import '../../../../../utils/app_font_sizes.dart';
 import '../../../../../utils/app_font_weights.dart';
 import '../../../../../utils/app_images.dart';
@@ -27,7 +28,7 @@ class CreateAdAddNumberAndPlateDetail extends StatefulWidget {
 class _CreateAdAddNumberAndPlateDetailState
     extends State<CreateAdAddNumberAndPlateDetail> {
   late PageController _pageController;
-  String selectedCountryCode = '+92';
+  String selectedCountryCode = AppMarket.callingCode;
 
   void updateCountryCode(String newCode) {
     setState(() {
@@ -85,7 +86,7 @@ class _CreateAdAddNumberAndPlateDetailState
               TextWidget(
                 textAlign: TextAlign.start,
                 text: 'Tell us about your Number Plate',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.largetitle,
                 fontWeight: AppFontweight.semi_bold.font,
               ),
@@ -98,7 +99,7 @@ class _CreateAdAddNumberAndPlateDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.textIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -111,7 +112,7 @@ class _CreateAdAddNumberAndPlateDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.plateCode,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -124,7 +125,7 @@ class _CreateAdAddNumberAndPlateDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.plateCode,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -134,7 +135,7 @@ class _CreateAdAddNumberAndPlateDetailState
                 height: ResponsiveSize.h * 55,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.textFieldFillColor,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Padding(
@@ -146,9 +147,9 @@ class _CreateAdAddNumberAndPlateDetailState
                           fontSize: AppFontSize.discription,
                           textColor: selectedPlateDesign == 0
                               ? AppColors.whiteTextColor
-                              : AppColors.textFieldhintColor,
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
                           buttonColor: selectedPlateDesign == 0
-                              ? AppColors.primaryColor
+                              ? Theme.of(context).colorScheme.primary
                               : Colors.transparent,
                           centerContent: 'Classic Design',
                           onPressed: () {
@@ -161,9 +162,9 @@ class _CreateAdAddNumberAndPlateDetailState
                           fontSize: AppFontSize.discription,
                           textColor: selectedPlateDesign == 1
                               ? AppColors.whiteTextColor
-                              : AppColors.textFieldhintColor,
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
                           buttonColor: selectedPlateDesign == 1
-                              ? AppColors.primaryColor
+                              ? Theme.of(context).colorScheme.primary
                               : Colors.transparent,
                           centerContent: 'New Design',
                           onPressed: () {
@@ -188,7 +189,7 @@ class _CreateAdAddNumberAndPlateDetailState
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.textFieldBorderColor,
+                          color: Theme.of(context).colorScheme.outlineVariant,
                           width: 1,
                         ),
                       ),
@@ -205,7 +206,7 @@ class _CreateAdAddNumberAndPlateDetailState
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.textFieldBorderColor,
+                          color: Theme.of(context).colorScheme.outlineVariant,
                           width: 1,
                         ),
                       ),
@@ -227,7 +228,7 @@ class _CreateAdAddNumberAndPlateDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.locationIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -245,7 +246,7 @@ class _CreateAdAddNumberAndPlateDetailState
                         3.height,
                         Image.asset(
                           AppAssets.email,
-                          color: AppColors.primaryColor,
+                          color: Theme.of(context).colorScheme.primary,
                           height: ResponsiveSize.h * 22,
                         ),
                       ],
@@ -266,7 +267,7 @@ class _CreateAdAddNumberAndPlateDetailState
               20.height,
               TextWidget(
                 text: 'Contact Information',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.sectiontitle,
                 fontWeight: AppFontweight.semi_bold.font,
               ),
@@ -277,7 +278,7 @@ class _CreateAdAddNumberAndPlateDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.profileIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -313,20 +314,20 @@ class _CreateAdAddNumberAndPlateDetailState
                         children: [
                           Image.asset(
                             AppAssets.phoneNumber,
-                            color: AppColors.primaryColor,
+                            color: Theme.of(context).colorScheme.primary,
                             height: ResponsiveSize.h * 22,
                           ),
                           selectedCountryCode.length > 3 ? 0.width : 5.width,
                           TextWidget(
-                            color: AppColors.subtitleColor,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: AppFontSize.extraSmalldiscription,
                             fontWeight: AppFontweight.medium.font,
                             text: selectedCountryCode,
                           ),
                           SizedBox(
                             height: ResponsiveSize.h * 30,
-                            child: const VerticalDivider(
-                              color: AppColors.textFieldBorderColor,
+                            child: VerticalDivider(
+                              color: Theme.of(context).colorScheme.outlineVariant,
                               thickness: 1,
                             ),
                           ),
@@ -358,28 +359,28 @@ class _CreateAdAddNumberAndPlateDetailState
                       ),
                       10.width,
                       TextWidget(
-                        color: AppColors.titleColor,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontSize: AppFontSize.discription,
                         fontWeight: AppFontweight.normal.font,
-                        text: 'Allow WhatsApp contact ',
+                        text: 'Allow WhatsApp contact',
                       ),
                     ],
                   ),
                   Transform.scale(
                     scale: 0.8,
                     child: Switch(
-                      inactiveThumbColor: Colors.grey[400],
+                      inactiveThumbColor: Theme.of(context).colorScheme.onSurfaceVariant,
                       value: allowWhatsAppContact,
                       onChanged: (value) {
                         setState(() {
                           allowWhatsAppContact = value;
                         });
                       },
-                      activeColor: AppColors.primaryColor,
-                      activeTrackColor: Colors.grey[200],
-                      inactiveTrackColor: Colors.grey[200],
+                      activeColor: Theme.of(context).colorScheme.primary,
+                      activeTrackColor: Theme.of(context).colorScheme.outlineVariant,
+                      inactiveTrackColor: Theme.of(context).colorScheme.outlineVariant,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      overlayColor: MaterialStatePropertyAll(Colors.grey[300]),
+                      overlayColor: MaterialStatePropertyAll(Theme.of(context).colorScheme.outlineVariant),
                       trackOutlineColor: const MaterialStatePropertyAll(
                         Colors.transparent,
                       ),

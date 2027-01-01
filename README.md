@@ -28,6 +28,8 @@ The project demonstrates advanced Flutter UI development, dynamic category manag
 * Advanced search functionality
 * Favorite listings
 * Featured advertisements
+* Advertisement reporting and visible moderation status
+* Privacy policy and confirmed account deletion flows
 
 ### 🚗 Category Support
 
@@ -46,13 +48,13 @@ The project demonstrates advanced Flutter UI development, dynamic category manag
 * Multi-step listing creation
 * Dynamic forms based on category
 * Multiple image uploads
-* Interactive location picker
+* Province/city preference selector (user preference only)
 * Custom listing attributes
 * Contact visibility settings
 
 ### 📍 Search & Filtering
 
-* Location-based browsing
+* Province/city preference selection (not advertisement location filtering)
 * Category filtering
 * Brand filtering
 * Transaction type filters
@@ -82,13 +84,20 @@ The project demonstrates advanced Flutter UI development, dynamic category manag
 
 * **Framework:** Flutter
 * **Language:** Dart
-* **Architecture:** MVC-inspired architecture
+* **Architecture:** feature modules with GetX controllers, typed models, and repository/data services
 * **State Management:** GetX
-* **Backend:** REST APIs
-* **Networking:** Dio
+* **Backend:** Supabase (PostgreSQL, Auth, private Storage, and Realtime)
+* **Networking:** supabase_flutter
 * **Maps:** Google Maps Flutter
-* **Local Storage:** SharedPreferences
+* **Local Storage:** SharedPreferences for UI preferences; flutter_secure_storage 11.x for auth sessions and PKCE (Android API 24+, backup disabled)
 * **Communication:** url_launcher
+
+The province/city selector keeps the existing location schema (`provinces.id`
+text and `cities.id` bigint identity). It does not seed cities or add
+advertisement location persistence/filtering without a separate schema decision
+and an explicit product request.
+
+See [the Supabase backend guide](supabase/README.md) for migrations, client configuration, security, and Realtime lifecycle notes.
 
 ---
 
@@ -96,15 +105,26 @@ The project demonstrates advanced Flutter UI development, dynamic category manag
 
 ```text
 lib/
-├── controllers/
-├── models/
-├── services/
-├── utils/
-├── views/
-│   ├── screens/
-│   └── widgets/
+├── bindings/                 # GetX route dependencies
+├── controllers/              # screen state and use-case coordination
+├── core/                     # errors, async states, presentation helpers
+├── data/                     # repositories and reference data
+├── localization/             # translations and localization delegates
+├── models/                   # typed API/domain models
+├── modules/                  # feature screens (Home, My Ads, Notifications)
+├── routes/                   # named routes and route names
+├── services/                 # Supabase/Auth/Storage/Realtime services
+├── theme/                    # colors, spacing, and themes
+├── widgets/                  # reusable typed feature widgets
+├── views/                    # legacy screens/widgets and compatibility exports
 └── main.dart
 ```
+
+`main.dart` registers shared services and GetMaterialApp uses `AppRoutes.pages`.
+Home, My Ads, and Notifications controllers own loading, error, refresh, and
+stale-response state; Supabase calls stay in repositories/services. Old
+`controller`, `repositories`, `services/marketplace_repository.dart`, `utils`,
+and `views` import paths remain as compatibility exports where needed.
 
 ---
 
@@ -142,8 +162,19 @@ cd classified-marketplace-demo
 
 flutter pub get
 
-flutter run
+flutter run \
+  --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=your-publishable-or-anon-key
 ```
+
+The anon/publishable key is client-safe; never supply a service-role key. The
+onboarding and profile screens provide Supabase sign-in, registration, recovery,
+and live own-profile editing. Home reads approved advertisements through the
+search RPC; My Ads and Notifications require a signed-in user and support
+refresh. Private images use owner-namespace Storage paths, and local/offline
+caching is restricted to public categories and approved public searches with
+raw search text hashed. See [the Supabase backend guide](supabase/README.md) for
+PKCE redirect setup, migrations, and security requirements.
 
 ---
 

@@ -2,7 +2,6 @@ import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/views/widgets/custom_text.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import '../../../../../../utils/app_colors.dart';
 import '../../../../../../utils/app_font_sizes.dart';
 import '../../../../../../utils/app_font_weights.dart';
 import '../../../../../../utils/responsive_sizes.dart';
@@ -21,38 +20,37 @@ class _CreateAdAddJobDetailSelectLanguagesState
   ExpansionTileController controller1 = ExpansionTileController();
   bool isicon = false;
   List<String> languages = [
+    'Dari',
+    'Pashto',
     'English',
-    'Arabic',
-    'Hindi',
-    'Russian',
-    'French',
-    'Italian',
   ];
-  List<bool> languegesSelected = List.generate(6, (index) => false);
+  List<bool> languegesSelected = List.generate(3, (index) => false);
   @override
   Widget build(BuildContext context) {
     return ExpansionTile(
       collapsedShape: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.textFieldBorderColor,
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
         ),
       ),
       collapsedBackgroundColor: Colors.transparent,
       shape: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.textFieldBorderColor,
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
         ),
       ),
       maintainState: true,
-      childrenPadding: const EdgeInsets.only(left: 10, bottom: 10, right: 10),
+      childrenPadding: const EdgeInsetsDirectional.only(start: 10, end: 10, bottom: 10),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      expandedAlignment: Alignment.topLeft,
+      expandedAlignment: Directionality.of(context) == TextDirection.rtl
+          ? Alignment.topRight
+          : Alignment.topLeft,
       trailing: Padding(
-        padding: EdgeInsets.only(right: ResponsiveSize.w * 10),
+        padding: EdgeInsetsDirectional.only(end: ResponsiveSize.w * 10),
         child: InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
@@ -60,7 +58,7 @@ class _CreateAdAddJobDetailSelectLanguagesState
             !isicon
                 ? Icons.arrow_drop_down_rounded
                 : Icons.arrow_drop_up_rounded,
-            color: AppColors.titleColor,
+            color: Theme.of(context).colorScheme.onSurface,
             size: ResponsiveSize.h * 25,
           ),
         ),
@@ -70,7 +68,7 @@ class _CreateAdAddJobDetailSelectLanguagesState
           isicon = onexpanded;
         });
       },
-      tilePadding: const EdgeInsets.only(left: 16),
+      tilePadding: const EdgeInsetsDirectional.only(start: 16),
       clipBehavior: Clip.none,
       controller: controller1,
       backgroundColor: Colors.transparent,
@@ -78,15 +76,15 @@ class _CreateAdAddJobDetailSelectLanguagesState
         children: [
           Image.asset(
             AppAssets.language,
-            color: AppColors.primaryColor,
+            color: Theme.of(context).colorScheme.primary,
             height: ResponsiveSize.h * 22,
           ),
           12.width,
           TextWidget(
             text: 'Language',
             color: languegesSelected.contains(true)
-                ? AppColors.titleColor
-                : AppColors.textFieldhintColor,
+                ? Theme.of(context).colorScheme.onSurface
+                : Theme.of(context).colorScheme.onSurfaceVariant,
             fontSize: AppFontSize.textFieldFontSize,
             fontWeight: AppFontweight.medium.font,
           ),
@@ -109,7 +107,7 @@ class _CreateAdAddJobDetailSelectLanguagesState
             return Row(
               children: [
                 CustomCheckBox(
-                  checkBoxColor: AppColors.primaryColor,
+                  checkBoxColor: Theme.of(context).colorScheme.primary,
                   onPressed: () {
                     setState(() {
                       languegesSelected[index] = !languegesSelected[index];
@@ -125,7 +123,7 @@ class _CreateAdAddJobDetailSelectLanguagesState
                       });
                     },
                     child: TextWidget(
-                      color: AppColors.subtitleColor,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: AppFontSize.discription,
                       fontWeight: AppFontweight.normal.font,
                       text: languages[index],

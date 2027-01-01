@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class HomeHeaderModel {
   final String image, title;
-  final LinearGradient cardColor;
+  final Color cardColor;
 
   HomeHeaderModel({
     required this.image,

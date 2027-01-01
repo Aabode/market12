@@ -1,9 +1,8 @@
-import 'package:classified_marketplace_demo/utils/app_colors.dart';
+import 'package:classified_marketplace_demo/routes/route_names.dart';
 import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
-import 'package:classified_marketplace_demo/views/screens/create%20ad/category/category.dart';
-import 'package:classified_marketplace_demo/views/screens/home/home.dart';
-import 'package:classified_marketplace_demo/views/screens/my%20ads/my_ads.dart';
+import 'package:classified_marketplace_demo/modules/home/home_screen.dart';
+import 'package:classified_marketplace_demo/modules/my_ads/my_ads_screen.dart';
 import 'package:classified_marketplace_demo/views/screens/product%20categories/product_categories.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +10,7 @@ import '../../../models/bottom_navbar_model.dart';
 import '../../../utils/app_font_sizes.dart';
 import '../../../utils/app_font_weights.dart';
 import '../../widgets/custom_text.dart';
-import '../../widgets/navigation_transitions.dart';
+import 'package:get/get.dart';
 import '../profile/profile.dart';
 
 class BottomNavBar extends StatefulWidget {
@@ -70,6 +69,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   var previousIndex = 0;
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     // ignore: deprecated_member_use
     return WillPopScope(
       onWillPop: () async {
@@ -92,24 +92,21 @@ class _BottomNavBarState extends State<BottomNavBar> {
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
+            color: scheme.surface,
             boxShadow: [
               BoxShadow(
                 offset: const Offset(0, -5),
                 spreadRadius: 0,
                 blurRadius: 12,
-                color: const Color(0xff505588).withOpacity(0.1),
+                color: scheme.shadow.withOpacity(0.08),
               ),
             ],
           ),
           child: FloatingActionButton(
-            backgroundColor: AppColors.primaryColor,
+            backgroundColor: scheme.primary,
             elevation: 0,
             onPressed: () {
-              Navigator.push(
-                context,
-                BottomToTopTransition(const CreateAdCategoryScreen()),
-              );
+              Get.toNamed(AppRouteNames.createAdCategory);
             },
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(100),
@@ -117,7 +114,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
             child: Image.asset(
               items[2].unSelectedIcon,
               height: ResponsiveSize.h * 20,
-              color: Colors.white,
+              color: scheme.onPrimary,
             ),
           ),
         ),
@@ -128,13 +125,13 @@ class _BottomNavBarState extends State<BottomNavBar> {
               topRight: Radius.circular(12),
               topLeft: Radius.circular(12),
             ),
-            color: Colors.white,
+            color: scheme.surface,
             boxShadow: [
               BoxShadow(
                 offset: const Offset(18, -7),
                 spreadRadius: 0,
                 blurRadius: 12,
-                color: const Color(0xff505588).withOpacity(0.1),
+                color: scheme.shadow.withOpacity(0.08),
               ),
             ],
           ),
@@ -149,10 +146,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
               return InkWell(
                 onTap: index == 2
                     ? () {
-                        Navigator.push(
-                          context,
-                          BottomToTopTransition(const CreateAdCategoryScreen()),
-                        );
+                        Get.toNamed(AppRouteNames.createAdCategory);
                       }
                     : () {
                         setState(() {
@@ -172,8 +166,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
                                   : items[index].unSelectedIcon,
                               height: ResponsiveSize.h * 23,
                               color: selectedTab == index
-                                  ? AppColors.primaryColor
-                                  : AppColors.subtitleColor,
+                                  ? scheme.primary
+                                  : scheme.onSurfaceVariant,
                             ),
                       3.height,
                       index == 2
@@ -181,8 +175,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
                           : TextWidget(
                               fontSize: AppFontSize.extraSmalldiscription,
                               color: selectedTab == index
-                                  ? AppColors.primaryColor
-                                  : AppColors.subtitleColor,
+                                  ? scheme.primary
+                                  : scheme.onSurfaceVariant,
                               fontWeight: AppFontweight.normal.font,
                               text: items[index].title,
                             ),

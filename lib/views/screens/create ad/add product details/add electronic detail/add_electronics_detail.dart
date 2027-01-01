@@ -1,9 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:classified_marketplace_demo/utils/app_market.dart';
 import 'package:classified_marketplace_demo/views/screens/bottom%20navigation%20bar/bottom_navbar.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import '../../../../../utils/app_colors.dart';
 import '../../../../../utils/app_font_sizes.dart';
 import '../../../../../utils/app_font_weights.dart';
 import '../../../../../utils/app_images.dart';
@@ -27,7 +27,7 @@ class CreateAdAddElectronicDetail extends StatefulWidget {
 
 class _CreateAdAddElectronicDetailState
     extends State<CreateAdAddElectronicDetail> {
-  String selectedCountryCode = '+92';
+  String selectedCountryCode = AppMarket.callingCode;
 
   void updateCountryCode(String newCode) {
     setState(() {
@@ -78,7 +78,7 @@ class _CreateAdAddElectronicDetailState
               TextWidget(
                 textAlign: TextAlign.start,
                 text: 'Tell us about your Mobile',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.largetitle,
                 fontWeight: AppFontweight.semi_bold.font,
               ),
@@ -91,7 +91,7 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.textIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -103,7 +103,7 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.locationIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -127,7 +127,7 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.locationIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -139,7 +139,7 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.locationIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -158,7 +158,7 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.locationIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
@@ -176,7 +176,7 @@ class _CreateAdAddElectronicDetailState
                         3.height,
                         Image.asset(
                           AppAssets.email,
-                          color: AppColors.primaryColor,
+                          color: Theme.of(context).colorScheme.primary,
                           height: ResponsiveSize.h * 22,
                         ),
                       ],
@@ -187,7 +187,7 @@ class _CreateAdAddElectronicDetailState
               20.height,
               TextWidget(
                 text: 'Contact Information',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.sectiontitle,
                 fontWeight: AppFontweight.semi_bold.font,
               ),
@@ -198,14 +198,14 @@ class _CreateAdAddElectronicDetailState
                   padding: const EdgeInsets.all(12),
                   child: Image.asset(
                     AppAssets.profileIcon,
-                    color: AppColors.primaryColor,
+                    color: Theme.of(context).colorScheme.primary,
                     height: ResponsiveSize.h * 22,
                   ),
                 ),
               ),
               20.height,
               customTextfield(
-                hint: '000 000 0000',
+                hint: '700 123 456',
                 keyboardType: TextInputType.number,
                 prefixWidget: InkWell(
                   onTap: () {
@@ -234,20 +234,20 @@ class _CreateAdAddElectronicDetailState
                         children: [
                           Image.asset(
                             AppAssets.phoneNumber,
-                            color: AppColors.primaryColor,
+                            color: Theme.of(context).colorScheme.primary,
                             height: ResponsiveSize.h * 22,
                           ),
                           selectedCountryCode.length > 3 ? 0.width : 5.width,
                           TextWidget(
-                            color: AppColors.subtitleColor,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: AppFontSize.extraSmalldiscription,
                             fontWeight: AppFontweight.medium.font,
                             text: selectedCountryCode,
                           ),
                           SizedBox(
                             height: ResponsiveSize.h * 30,
-                            child: const VerticalDivider(
-                              color: AppColors.textFieldBorderColor,
+                            child: VerticalDivider(
+                              color: Theme.of(context).colorScheme.outlineVariant,
                               thickness: 1,
                             ),
                           ),
@@ -279,28 +279,28 @@ class _CreateAdAddElectronicDetailState
                       ),
                       10.width,
                       TextWidget(
-                        color: AppColors.titleColor,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontSize: AppFontSize.discription,
                         fontWeight: AppFontweight.normal.font,
-                        text: 'Allow WhatsApp contact ',
+                        text: 'Allow WhatsApp contact',
                       ),
                     ],
                   ),
                   Transform.scale(
                     scale: 0.8,
                     child: Switch(
-                      inactiveThumbColor: Colors.grey[400],
+                      inactiveThumbColor: Theme.of(context).colorScheme.onSurfaceVariant,
                       value: allowWhatsAppContact,
                       onChanged: (value) {
                         setState(() {
                           allowWhatsAppContact = value;
                         });
                       },
-                      activeColor: AppColors.primaryColor,
-                      activeTrackColor: Colors.grey[200],
-                      inactiveTrackColor: Colors.grey[200],
+                      activeColor: Theme.of(context).colorScheme.primary,
+                      activeTrackColor: Theme.of(context).colorScheme.outlineVariant,
+                      inactiveTrackColor: Theme.of(context).colorScheme.outlineVariant,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      overlayColor: MaterialStatePropertyAll(Colors.grey[300]),
+                      overlayColor: MaterialStatePropertyAll(Theme.of(context).colorScheme.outlineVariant),
                       trackOutlineColor: const MaterialStatePropertyAll(
                         Colors.transparent,
                       ),

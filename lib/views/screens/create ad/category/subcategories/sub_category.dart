@@ -1,18 +1,20 @@
-import 'package:classified_marketplace_demo/controller/create_ad_select_category_contr.dart';
+import 'package:classified_marketplace_demo/controllers/create_ad_select_category_controller.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../utils/app_colors.dart';
 import '../../../../../utils/app_font_sizes.dart';
 import '../../../../../utils/app_font_weights.dart';
+import '../../../../../localization/app_localization.dart';
 import '../../../../../utils/responsive_sizes.dart';
 import '../../../../widgets/custom_text.dart';
-import '../../../../widgets/navigation_transitions.dart';
-import 'items/items.dart';
+import 'package:classified_marketplace_demo/routes/route_names.dart';
 
 class CreateAdSubCategoryScreen extends StatelessWidget {
-  final List subCategoryList;
-  const CreateAdSubCategoryScreen({super.key, required this.subCategoryList});
+  final List<String> subCategoryList;
+  const CreateAdSubCategoryScreen({
+    super.key,
+    required this.subCategoryList,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,15 +28,22 @@ class CreateAdSubCategoryScreen extends StatelessWidget {
             children: [
               50.height,
               Transform.translate(
-                offset: Offset(-ResponsiveSize.w * 8, 0),
+                offset: Offset(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? ResponsiveSize.w * 8
+                      : -ResponsiveSize.w * 8,
+                  0,
+                ),
                 child: IconButton(
                   onPressed: () {
                     Get.back();
                   },
                   icon: Icon(
-                    Icons.arrow_back_rounded,
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.arrow_forward_rounded
+                        : Icons.arrow_back_rounded,
                     size: ResponsiveSize.h * 22,
-                    color: AppColors.titleColor,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -42,14 +51,15 @@ class CreateAdSubCategoryScreen extends StatelessWidget {
               TextWidget(
                 textAlign: TextAlign.start,
                 text: 'Now choose the right category for your ad:',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.largetitle,
                 fontWeight: AppFontweight.semi_bold.font,
               ),
               TextWidget(
                 textAlign: TextAlign.start,
-                text: 'Home / ${controller.selectedCategory}',
-                color: AppColors.subtitleColor,
+                text:
+                    "${AppLocalization.translate('Home', context)} / ${AppLocalization.translate(controller.selectedCategory.value, context)}",
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: AppFontSize.discription,
                 fontWeight: AppFontweight.normal.font,
               ),
@@ -58,10 +68,7 @@ class CreateAdSubCategoryScreen extends StatelessWidget {
                 subCategoryList.length,
                 (index) => InkWell(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      RightToLeftTransition(CreateAdSubCategoryItemsScreen()),
-                    );
+                    Get.toNamed(AppRouteNames.createAdSubCategoryItems);
                   },
                   child: Container(
                     height: ResponsiveSize.h * 40,
@@ -73,8 +80,8 @@ class CreateAdSubCategoryScreen extends StatelessWidget {
                                 color: Colors.transparent,
                                 width: 0,
                               )
-                            : const BorderSide(
-                                color: AppColors.textFieldBorderColor,
+                            : BorderSide(
+                                color: Theme.of(context).colorScheme.outlineVariant,
                                 width: 1,
                               ),
                       ),
@@ -83,7 +90,7 @@ class CreateAdSubCategoryScreen extends StatelessWidget {
                       children: [
                         TextWidget(
                           text: subCategoryList[index],
-                          color: AppColors.titleColor,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: AppFontSize.title,
                           fontWeight: AppFontweight.normal.font,
                         ),

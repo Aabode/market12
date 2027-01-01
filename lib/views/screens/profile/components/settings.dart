@@ -1,9 +1,12 @@
-import 'package:classified_marketplace_demo/utils/app_colors.dart';
 import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
 import 'package:classified_marketplace_demo/views/screens/create%20ad/category/category.dart';
-import 'package:classified_marketplace_demo/views/screens/my%20ads/my_ads.dart';
+import 'package:classified_marketplace_demo/modules/my_ads/my_ads_screen.dart';
+import 'package:classified_marketplace_demo/views/screens/profile/account_deletion_screen.dart';
+import 'package:classified_marketplace_demo/views/screens/profile/privacy_policy_screen.dart';
+import 'package:classified_marketplace_demo/views/screens/profile/components/language_settings.dart';
 import 'package:classified_marketplace_demo/views/screens/profile/components/logout_diaglog.dart';
+import 'package:classified_marketplace_demo/views/screens/profile/components/theme_settings.dart';
 import 'package:classified_marketplace_demo/views/widgets/custom_btn.dart';
 import 'package:classified_marketplace_demo/views/widgets/custom_text.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
@@ -41,20 +44,23 @@ class ProfileSettings extends StatelessWidget {
     OnBoardingScreenModel(image: AppAssets.aboutUs, title: 'About Us'),
     OnBoardingScreenModel(
       image: AppAssets.share,
-      title: 'Share Qatar Services App',
+      title: 'Share Afghan Bazar',
     ),
     OnBoardingScreenModel(
       image: AppAssets.favourite,
-      title: 'Rate Qatar Services App',
+      title: 'Rate Afghan Bazar',
     ),
     OnBoardingScreenModel(
       image: AppAssets.privacyPolicy,
       title: 'Privacy Policy',
     ),
     OnBoardingScreenModel(image: AppAssets.termsOfUse, title: 'Terms of Use'),
+    OnBoardingScreenModel(image: AppAssets.blockUsers, title: 'Delete account'),
   ];
   @override
   Widget build(BuildContext context) {
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: ResponsiveSize.w * 5),
       child: Column(
@@ -106,8 +112,16 @@ class ProfileSettings extends StatelessWidget {
                       //     BottomToTopTransition(const PricingPlansScreen()));
                       break;
                     case 10:
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const LanguageSettingsScreen()),
+                      );
                       break;
                     case 11:
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const ThemeSettingsScreen()),
+                      );
                       break;
                     case 12:
                       break;
@@ -120,10 +134,18 @@ class ProfileSettings extends StatelessWidget {
                       //     BottomToTopTransition(const AboutUsScreen()));
                       break;
                     case 15:
-                      // Navigator.push(context,
-                      //     BottomToTopTransition(const AboutUsScreen()));
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const PrivacyPolicyScreen()),
+                      );
                       break;
                     case 16:
+                      break;
+                    case 17:
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const AccountDeletionScreen()),
+                      );
                       break;
                     default:
                   }
@@ -132,10 +154,10 @@ class ProfileSettings extends StatelessWidget {
                   padding: EdgeInsets.symmetric(
                     vertical: ResponsiveSize.h * 12,
                   ),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border(
                       top: BorderSide(
-                        color: AppColors.textFieldBorderColor,
+                        color: scheme.outlineVariant,
                         width: 1,
                       ),
                     ),
@@ -147,7 +169,7 @@ class ProfileSettings extends StatelessWidget {
                         width: ResponsiveSize.w * 40,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          color: AppColors.textFieldFillColor,
+                          color: scheme.surface,
                         ),
                         child: Center(
                           child: Padding(
@@ -163,7 +185,7 @@ class ProfileSettings extends StatelessWidget {
                           children: [
                             TextWidget(
                               text: settings[index].title,
-                              color: AppColors.titleColor,
+                              color: scheme.onSurface,
                               fontSize: AppFontSize.title,
                               fontWeight: AppFontweight.medium.font,
                             ),
@@ -171,8 +193,10 @@ class ProfileSettings extends StatelessWidget {
                         ),
                       ),
                       Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        color: AppColors.subtitleColor,
+                        isRtl
+                            ? Icons.arrow_back_ios_rounded
+                            : Icons.arrow_forward_ios_rounded,
+                        color: scheme.onSurfaceVariant,
                         size: ResponsiveSize.h * 20,
                       ),
                     ],
@@ -186,7 +210,9 @@ class ProfileSettings extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: ResponsiveSize.w * 60),
             child: CustomButton(
               icon: Padding(
-                padding: EdgeInsets.only(right: ResponsiveSize.w * 10),
+                padding: EdgeInsetsDirectional.only(
+                  end: ResponsiveSize.w * 10,
+                ),
                 child: Image.asset(
                   AppAssets.logout,
                   height: ResponsiveSize.h * 22,

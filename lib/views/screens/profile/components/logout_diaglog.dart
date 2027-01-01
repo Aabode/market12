@@ -1,10 +1,11 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:classified_marketplace_demo/services/auth_service.dart';
 import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../utils/app_colors.dart';
+import '../../../../theme/app_colors.dart';
 import '../../../../utils/app_font_sizes.dart';
 import '../../../../utils/app_font_weights.dart';
 import '../../../widgets/custom_text.dart';
@@ -16,6 +17,7 @@ Future logoutDiaglog(context) {
     builder: (BuildContext context) {
       return StatefulBuilder(
         builder: (BuildContext context, setState) {
+          final scheme = Theme.of(context).colorScheme;
           return Dialog(
             elevation: 0,
             clipBehavior: Clip.none,
@@ -30,11 +32,10 @@ Future logoutDiaglog(context) {
                     child: Container(
                       height: 210,
                       width: double.infinity,
-                      decoration: const BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(AppAssets.logoutDiaglogBg),
-                          fit: BoxFit.fill,
-                        ),
+                      decoration: BoxDecoration(
+                        color: scheme.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: scheme.outlineVariant),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -42,14 +43,14 @@ Future logoutDiaglog(context) {
                           const SizedBox(height: 20),
                           TextWidget(
                             text: 'Logout',
-                            color: AppColors.primaryColor,
+                            color: scheme.primary,
                             fontSize: AppFontSize.screenTitle,
                             fontWeight: AppFontweight.extra_bold.font,
                           ),
                           const SizedBox(height: 5),
                           TextWidget(
                             text: 'Do you want to logout?',
-                            color: AppColors.titleColor,
+                            color: scheme.onSurface,
                             fontSize: AppFontSize.discription,
                             fontWeight: AppFontweight.medium.font,
                           ),
@@ -79,7 +80,18 @@ Future logoutDiaglog(context) {
                               ),
                               30.width,
                               InkWell(
-                                onTap: () {
+                                onTap: () async {
+                                  final auth = Get.isRegistered<AuthService>()
+                                      ? Get.find<AuthService>()
+                                      : null;
+                                  if (auth != null) {
+                                    try {
+                                      await auth.signOut();
+                                    } catch (_) {
+                                      // Keep the dialog open so the user can retry.
+                                      return;
+                                    }
+                                  }
                                   Get.back();
                                 },
                                 child: Container(
@@ -111,9 +123,9 @@ Future logoutDiaglog(context) {
                     child: Container(
                       height: 80,
                       width: 80,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.whiteTextColor,
+                        color: scheme.surface,
                       ),
                       child: Center(
                         child: Container(
@@ -126,7 +138,7 @@ Future logoutDiaglog(context) {
                           child: Center(
                             child: Image.asset(
                               AppAssets.logout,
-                              color: Colors.white,
+                              color: scheme.onSecondary,
                               height: 35,
                             ),
                           ),

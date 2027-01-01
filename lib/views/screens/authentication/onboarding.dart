@@ -1,11 +1,13 @@
+import 'package:classified_marketplace_demo/routes/route_names.dart';
 import 'package:classified_marketplace_demo/utils/app_images.dart';
+import 'package:classified_marketplace_demo/views/screens/authentication/auth_screen.dart';
 import 'package:classified_marketplace_demo/views/screens/bottom%20navigation%20bar/bottom_navbar.dart';
 import 'package:classified_marketplace_demo/views/widgets/navigation_transitions.dart';
+import 'package:get/get.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../models/onboarding_model.dart';
-import '../../../utils/app_colors.dart';
 import '../../../utils/app_font_sizes.dart';
 import '../../../utils/app_font_weights.dart';
 import '../../../utils/responsive_sizes.dart';
@@ -23,7 +25,6 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final controller = PageController();
   String currentTitle = '';
-  String currentSubtitle = '';
   int currentPageIndex = 0;
 
   List<OnBoardingScreenModel> onBoardingList = [
@@ -52,6 +53,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Preload images
@@ -60,8 +67,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
+  Future<void> _openMarketplace() async {
+    if (!mounted) return;
+    await Get.offAllNamed(AppRouteNames.home);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: Container(
         height: MediaQuery.of(context).size.height,
@@ -154,17 +167,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       effect: WormEffect(
                         dotHeight: ResponsiveSize.h * 9,
                         dotWidth: 15,
-                        activeDotColor: AppColors.primaryColor,
-                        dotColor: const Color(0xffE5E5E5),
+                        activeDotColor: scheme.secondary,
+                        dotColor: Colors.white.withOpacity(0.35),
                       ),
-                      onDotClicked: (index) {},
+                      onDotClicked: (index) => controller.animateToPage(
+                        index,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOut,
+                      ),
                     ),
                   ),
                   20.height,
                   Center(
                     child: TextWidget(
                       textAlign: TextAlign.center,
-                      color: AppColors.titleColor,
+                      color: Colors.white,
                       fontSize: AppFontSize.largetitle,
                       fontWeight: AppFontweight.semi_bold.font,
                       text: currentTitle,
@@ -173,12 +190,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   20.height,
                   GestureDetector(
                     onTap: currentPageIndex == 2
-                        ? () {
-                            Navigator.push(
-                              context,
-                              BottomToTopTransition(const BottomNavBar()),
-                            );
-                          }
+                        ? _openMarketplace
                         : () {
                             controller.animateToPage(
                               currentPageIndex + 1,
@@ -191,8 +203,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       width: ResponsiveSize.w * 67,
                       child: CircleProgressBar(
                         strokeWidth: 3,
-                        backgroundColor: Colors.white,
-                        foregroundColor: AppColors.primaryColor,
+                        backgroundColor: Colors.white.withOpacity(0.25),
+                        foregroundColor: scheme.secondary,
                         value:
                             ((currentPageIndex + 1) *
                             1.0 /
@@ -200,8 +212,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryColor,
+                            decoration: BoxDecoration(
+                              color: scheme.primary,
                               shape: BoxShape.circle,
                             ),
                             child: Center(
@@ -209,7 +221,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 padding: const EdgeInsets.all(11.0),
                                 child: Image.asset(
                                   AppAssets.onboardingArrow,
-                                  color: Colors.white,
+                                  color: scheme.onPrimary,
                                 ),
                               ),
                             ),
@@ -220,17 +232,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   10.height,
                   TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        BottomToTopTransition(const BottomNavBar()),
-                      );
-                    },
+                    onPressed: _openMarketplace,
                     child: TextWidget(
-                      color: AppColors.redColor,
+                      color: scheme.secondary,
                       fontSize: AppFontSize.title,
                       fontWeight: AppFontweight.semi_bold.font,
                       text: 'Skip',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      final signedIn = await Navigator.push<bool>(
+                        context,
+                        MaterialPageRoute<bool>(
+                          builder: (_) => const AuthScreen(),
+                        ),
+                      );
+                      if (signedIn == true && mounted) {
+                        Navigator.pushReplacement(
+                          context,
+                          BottomToTopTransition(const BottomNavBar()),
+                        );
+                      }
+                    },
+                    child: TextWidget(
+                      color: scheme.secondary,
+                      fontSize: AppFontSize.title,
+                      fontWeight: AppFontweight.semi_bold.font,
+                      text: 'Sign in',
                     ),
                   ),
                   20.height,

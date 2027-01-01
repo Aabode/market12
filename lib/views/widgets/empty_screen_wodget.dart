@@ -1,9 +1,9 @@
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import '../../utils/app_colors.dart';
 import '../../utils/app_font_sizes.dart';
 import '../../utils/app_font_weights.dart';
 import '../../utils/responsive_sizes.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 
 class EmptyScreen extends StatelessWidget {
@@ -20,12 +20,19 @@ class EmptyScreen extends StatelessWidget {
     return Column(
       children: [
         SizedBox(height: MediaQuery.of(context).size.height * 0.2),
-        Center(child: Image.asset(image, height: ResponsiveSize.h * 208)),
+        Center(
+          child: AppImage(
+            image,
+            width: ResponsiveSize.w * 208,
+            height: ResponsiveSize.h * 208,
+            fit: BoxFit.contain,
+          ),
+        ),
         30.height,
         Center(
           child: TextWidget(
             text: title,
-            color: AppColors.titleColor,
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: AppFontSize.largetitle + ResponsiveSize.setSp(4),
             fontWeight: AppFontweight.bold.font,
           ),
@@ -33,7 +40,7 @@ class EmptyScreen extends StatelessWidget {
         Center(
           child: TextWidget(
             text: subTitle,
-            color: AppColors.subtitleColor,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             fontSize: AppFontSize.screenTitle,
             fontWeight: AppFontweight.normal.font,
             textAlign: TextAlign.center,

@@ -1,68 +1,58 @@
-import 'package:classified_marketplace_demo/utils/app_images.dart';
-import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
-import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
+import 'package:classified_marketplace_demo/theme/app_theme.dart';
+import 'package:classified_marketplace_demo/views/widgets/app_image.dart';
+import 'package:classified_marketplace_demo/views/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
-import '../../../../utils/app_colors.dart';
-import '../../../../utils/app_font_sizes.dart';
-import '../../../../utils/app_font_weights.dart';
-import '../../../widgets/custom_text.dart';
 
 class ProductCategoriesCard extends StatelessWidget {
-  final String image, title;
+  final String image;
+  final String title;
+  final VoidCallback? onTap;
+
   const ProductCategoriesCard({
     super.key,
     required this.image,
     required this.title,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: ResponsiveSize.h * 150,
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      height: 160,
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(7.68),
-        color: AppColors.cardColor,
-        boxShadow: [
-          BoxShadow(
-            offset: const Offset(0, 7.09),
-            spreadRadius: 0,
-            blurRadius: 26.59,
-            color: const Color(0xff505588).withOpacity(0.1),
-          ),
-        ],
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: scheme.outlineVariant),
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: ResponsiveSize.h * 10),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.all(
-                  image == AppAssets.trevelsTrip ||
-                          image == AppAssets.numberPlates
-                      ? 14
-                      : 5.0,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            children: [
+              Expanded(
+                child: AppImage(
+                  image,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.contain,
                 ),
-                child: Image.asset(image),
               ),
-            ),
-            6.height,
-            LimitedLinesText(
-              maxLine: 1,
-              fontSize: AppFontSize.title,
-              color: AppColors.titleColor,
-              fontWeight: AppFontweight.semi_bold.font,
-              text: title,
-            ),
-            TextWidget(
-              fontSize: AppFontSize.extraSmalldiscription,
-              color: AppColors.titleColor,
-              fontWeight: AppFontweight.medium.font,
-              text: '(1200 Ads)',
-            ),
-          ],
+              const SizedBox(height: AppSpacing.sm),
+              LimitedLinesText(
+                text: title,
+                maxLine: 2,
+                textAlign: TextAlign.center,
+                color: scheme.onSurface,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ],
+          ),
         ),
       ),
     );

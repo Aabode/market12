@@ -1,7 +1,6 @@
+import 'package:classified_marketplace_demo/localization/app_localization.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../../utils/app_colors.dart';
 import '../../../../../utils/app_font_sizes.dart';
 import '../../../../../utils/app_font_weights.dart';
 import '../../../../../utils/responsive_sizes.dart';
@@ -37,21 +36,21 @@ class _CreateAdAddDetailDropDownButtonState
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.textFieldBorderColor, width: 1),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant, width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           Image.asset(
             widget.prefixIcon,
-            color: AppColors.primaryColor,
+            color: Theme.of(context).colorScheme.primary,
             height: ResponsiveSize.h * 22,
           ),
           12.width,
           Expanded(
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
-                dropdownColor: AppColors.cardColor,
+                dropdownColor: Theme.of(context).colorScheme.surface,
                 isExpanded: true,
                 value: selectedItem,
                 alignment: Alignment.center,
@@ -59,11 +58,12 @@ class _CreateAdAddDetailDropDownButtonState
                 menuMaxHeight: MediaQuery.of(context).size.height * 0.6,
                 icon: Icon(
                   Icons.arrow_drop_down_rounded,
-                  color: AppColors.titleColor,
+                  color: Theme.of(context).colorScheme.onSurface,
                   size: ResponsiveSize.h * 25,
                 ),
-                style: GoogleFonts.baloo2(
-                  color: AppColors.titleColor,
+                style: AppLocalization.textStyle(
+                  context,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: AppFontSize.textFieldFontSize,
                   fontWeight: AppFontweight.medium.font,
                 ),
@@ -71,7 +71,7 @@ class _CreateAdAddDetailDropDownButtonState
                   children: [
                     TextWidget(
                       text: widget.hintText,
-                      color: AppColors.textFieldhintColor,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: AppFontSize.textFieldFontSize,
                       fontWeight: AppFontweight.medium.font,
                     ),
@@ -85,7 +85,15 @@ class _CreateAdAddDetailDropDownButtonState
                 items: widget.items.map((String model) {
                   return DropdownMenuItem<String>(
                     value: model,
-                    child: Text(model),
+                    child: Text(
+                      AppLocalization.translate(model, context),
+                      style: AppLocalization.textStyle(
+                        context,
+                        color: Theme.of(context).colorScheme.onSurface,
+                        fontSize: AppFontSize.textFieldFontSize,
+                        fontWeight: AppFontweight.medium.font,
+                      ),
+                    ),
                   );
                 }).toList(),
               ),
