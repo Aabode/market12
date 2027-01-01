@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../utils/app_colors.dart';
 import '../../../../../../utils/app_font_sizes.dart';
 import '../../../../../../utils/app_font_weights.dart';
 import '../../../../../../utils/responsive_sizes.dart';
@@ -61,7 +60,7 @@ class _CreateAdAddPropertyDetailAdditionalInfoState
         return Row(
           children: [
             CustomCheckBox(
-                checkBoxColor: AppColors.primaryColor,
+                checkBoxColor: Theme.of(context).colorScheme.primary,
                 onPressed: () {
                   setState(() {
                     selectedadditionalInfo[index] =
@@ -78,7 +77,7 @@ class _CreateAdAddPropertyDetailAdditionalInfoState
                   });
                 },
                 child: TextWidget(
-                    color: AppColors.subtitleColor,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: AppFontSize.discription,
                     fontWeight: AppFontweight.normal.font,
                     text: additionalInfo[index]),

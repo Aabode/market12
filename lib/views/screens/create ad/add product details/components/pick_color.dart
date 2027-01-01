@@ -3,7 +3,6 @@ import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
-import '../../../../../utils/app_colors.dart';
 import '../../../../../utils/app_font_sizes.dart';
 import '../../../../../utils/app_font_weights.dart';
 import '../../../../../utils/responsive_sizes.dart';
@@ -32,7 +31,7 @@ class _CreateAdAddDetailPickColorFieldState
           contentPadding: const EdgeInsets.all(18.0),
           title: TextWidget(
             text: 'Pick Color',
-            color: AppColors.titleColor,
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: AppFontSize.screenTitle,
             fontWeight: AppFontweight.semi_bold.font,
           ),
@@ -50,7 +49,7 @@ class _CreateAdAddDetailPickColorFieldState
               onPressed: Navigator.of(context).pop,
               child: TextWidget(
                 text: 'Cancel',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.buttonText,
                 fontWeight: AppFontweight.medium.font,
               ),
@@ -62,7 +61,7 @@ class _CreateAdAddDetailPickColorFieldState
               },
               child: TextWidget(
                 text: 'Submit',
-                color: AppColors.titleColor,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: AppFontSize.buttonText,
                 fontWeight: AppFontweight.medium.font,
               ),
@@ -85,13 +84,13 @@ class _CreateAdAddDetailPickColorFieldState
         decoration: BoxDecoration(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.textFieldBorderColor, width: 1),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant, width: 1),
         ),
         child: Row(
           children: [
             Image.asset(
               AppAssets.bodyColor,
-              color: AppColors.primaryColor,
+              color: Theme.of(context).colorScheme.primary,
               height: ResponsiveSize.h * 22,
             ),
             12.width,
@@ -101,7 +100,7 @@ class _CreateAdAddDetailPickColorFieldState
                       children: [
                         TextWidget(
                           text: widget.hintText,
-                          color: AppColors.textFieldhintColor,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: AppFontSize.textFieldFontSize,
                           fontWeight: AppFontweight.medium.font,
                         ),
@@ -122,7 +121,7 @@ class _CreateAdAddDetailPickColorFieldState
             ),
             Icon(
               Icons.arrow_drop_down_rounded,
-              color: AppColors.titleColor,
+              color: Theme.of(context).colorScheme.onSurface,
               size: ResponsiveSize.h * 25,
             ),
           ],

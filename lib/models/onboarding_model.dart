@@ -1,6 +1,6 @@
 class OnBoardingScreenModel {
   final String image, title;
-  OnBoardingScreenModel({
+  const OnBoardingScreenModel({
     required this.image,
     required this.title,
   });

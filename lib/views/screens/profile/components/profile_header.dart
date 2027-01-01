@@ -3,18 +3,21 @@ import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../utils/app_colors.dart';
+import '../../../../theme/app_colors.dart';
 import '../../../../utils/app_font_sizes.dart';
 import '../../../../utils/app_font_weights.dart';
 import '../../../widgets/custom_text.dart';
 
 // ignore: must_be_immutable
 class ProfileHeader extends StatelessWidget {
-  bool isEditProfile;
-  ProfileHeader({super.key, this.isEditProfile = false});
+  final bool isEditProfile;
+
+  const ProfileHeader({super.key, this.isEditProfile = false});
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return SizedBox(
       height: 280,
       width: double.infinity,
@@ -48,11 +51,11 @@ class ProfileHeader extends StatelessWidget {
                               width: 1,
                             ),
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(5.0),
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
                             child: Center(
                               child: Icon(
-                                Icons.arrow_back,
+                                isRtl ? Icons.arrow_forward : Icons.arrow_back,
                                 color: AppColors.whiteTextColor,
                               ),
                             ),
@@ -95,7 +98,7 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
           Align(
-            alignment: Alignment.bottomLeft,
+            alignment: isRtl ? Alignment.bottomRight : Alignment.bottomLeft,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -104,9 +107,10 @@ class ProfileHeader extends StatelessWidget {
                   height: 120,
                   width: 120,
                   padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white,
+                    color: scheme.surface,
+                    border: Border.all(color: scheme.outlineVariant),
                   ),
                   child: Center(
                     child: Container(
@@ -127,14 +131,14 @@ class ProfileHeader extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextWidget(
-                        text: 'Esther Howard',
-                        color: AppColors.titleColor,
+                        text: 'Afghan Bazar user',
+                        color: scheme.onSurface,
                         fontSize: AppFontSize.sectiontitle,
                         fontWeight: AppFontweight.semi_bold.font,
                       ),
                       TextWidget(
-                        text: 'estherHoward@gmail.com',
-                        color: AppColors.subtitleColor,
+                        text: '',
+                        color: scheme.onSurfaceVariant,
                         fontSize: AppFontSize.extraSmalldiscription,
                         fontWeight: AppFontweight.normal.font,
                       ),

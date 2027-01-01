@@ -2,7 +2,6 @@ import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/views/widgets/custom_text.dart';
 import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
 import 'package:flutter/material.dart';
-import '../../../../../../utils/app_colors.dart';
 import '../../../../../../utils/app_font_sizes.dart';
 import '../../../../../../utils/app_font_weights.dart';
 import '../../../../../../utils/responsive_sizes.dart';
@@ -25,7 +24,7 @@ class _CreateAdAddJobDetailSelectBenefitsState
     'Company Visa',
     'Accommodation',
     'Commission',
-    'As Per UAE Law',
+    'As Per Afghan Law',
     'Other',
   ];
   List<bool> languegesSelected = List.generate(6, (index) => false);
@@ -34,28 +33,30 @@ class _CreateAdAddJobDetailSelectBenefitsState
     return ExpansionTile(
       collapsedShape: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.textFieldBorderColor,
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
         ),
       ),
       collapsedBackgroundColor: Colors.transparent,
       shape: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.textFieldBorderColor,
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
         ),
       ),
       maintainState: true,
-      childrenPadding: const EdgeInsets.only(left: 10, bottom: 10, right: 10),
+      childrenPadding: const EdgeInsetsDirectional.only(start: 10, end: 10, bottom: 10),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      expandedAlignment: Alignment.topLeft,
+      expandedAlignment: Directionality.of(context) == TextDirection.rtl
+          ? Alignment.topRight
+          : Alignment.topLeft,
       trailing: Padding(
-        padding: EdgeInsets.only(right: ResponsiveSize.w * 10),
+        padding: EdgeInsetsDirectional.only(end: ResponsiveSize.w * 10),
         child: TextWidget(
           text: 'Optional*',
-          color: AppColors.textFieldhintColor,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
           fontSize: AppFontSize.textFieldFontSize,
           fontWeight: AppFontweight.normal.font,
         ),
@@ -65,7 +66,7 @@ class _CreateAdAddJobDetailSelectBenefitsState
           isicon = onexpanded;
         });
       },
-      tilePadding: const EdgeInsets.only(left: 16),
+      tilePadding: const EdgeInsetsDirectional.only(start: 16),
       clipBehavior: Clip.none,
       controller: controller1,
       backgroundColor: Colors.transparent,
@@ -73,15 +74,15 @@ class _CreateAdAddJobDetailSelectBenefitsState
         children: [
           Image.asset(
             AppAssets.benefits,
-            color: AppColors.primaryColor,
+            color: Theme.of(context).colorScheme.primary,
             height: ResponsiveSize.h * 22,
           ),
           12.width,
           TextWidget(
             text: 'Benefits',
             color: languegesSelected.contains(true)
-                ? AppColors.titleColor
-                : AppColors.textFieldhintColor,
+                ? Theme.of(context).colorScheme.onSurface
+                : Theme.of(context).colorScheme.onSurfaceVariant,
             fontSize: AppFontSize.textFieldFontSize,
             fontWeight: AppFontweight.medium.font,
           ),
@@ -104,7 +105,7 @@ class _CreateAdAddJobDetailSelectBenefitsState
             return Row(
               children: [
                 CustomCheckBox(
-                  checkBoxColor: AppColors.primaryColor,
+                  checkBoxColor: Theme.of(context).colorScheme.primary,
                   onPressed: () {
                     setState(() {
                       languegesSelected[index] = !languegesSelected[index];
@@ -120,7 +121,7 @@ class _CreateAdAddJobDetailSelectBenefitsState
                       });
                     },
                     child: TextWidget(
-                      color: AppColors.subtitleColor,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: AppFontSize.discription,
                       fontWeight: AppFontweight.normal.font,
                       text: benefits[index],

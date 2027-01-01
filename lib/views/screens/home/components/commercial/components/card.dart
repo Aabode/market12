@@ -1,67 +1,39 @@
-import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
+import 'package:classified_marketplace_demo/theme/app_theme.dart';
+import 'package:classified_marketplace_demo/views/widgets/app_image.dart';
 import 'package:flutter/material.dart';
-import '../../../../../../utils/app_images.dart';
-import '../../../../../../utils/responsive_sizes.dart';
 
-// ignore: must_be_immutable
 class HomeCommercialcard extends StatelessWidget {
   final String productImage;
-  const HomeCommercialcard({super.key, required this.productImage});
+  final VoidCallback? onTap;
+
+  const HomeCommercialcard({
+    super.key,
+    required this.productImage,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: ResponsiveSize.w * 110,
-      height: ResponsiveSize.h * 190,
-      child: Column(
-        children: [
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                image: DecorationImage(
-                  image: AssetImage(productImage),
-                  fit: BoxFit.fill,
-                ),
-              ),
-            ),
-          ),
-          8.height,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                height: ResponsiveSize.h * 30,
-                width: ResponsiveSize.w * 30,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5.8),
-                  color: const Color(0xff5669FF).withOpacity(0.2),
-                ),
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(5.0),
-                    child: Image.asset(AppAssets.callIcon),
-                  ),
-                ),
-              ),
-              12.width,
-              Container(
-                height: ResponsiveSize.h * 30,
-                width: ResponsiveSize.w * 30,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5.8),
-                  color: const Color(0xff25F073).withOpacity(0.2),
-                ),
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(5.0),
-                    child: Image.asset(AppAssets.whatsapp),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: 120,
+      height: 160,
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        child: AppImage(
+          productImage,
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
       ),
     );
   }

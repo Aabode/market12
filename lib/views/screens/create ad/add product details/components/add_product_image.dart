@@ -1,6 +1,5 @@
 // ignore_for_file: deprecated_member_use
 import 'dart:io';
-import 'package:classified_marketplace_demo/utils/app_colors.dart';
 import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +67,7 @@ class _CreateAdAddProductImageState extends State<CreateAdAddProductImage> {
               height: ResponsiveSize.h * 180,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColors.textFieldFillColor,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(9.96),
               ),
               child: Center(
