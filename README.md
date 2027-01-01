@@ -1,5 +1,7 @@
 # 🛒 Classified Marketplace App
 
+**دليل التشغيل والبناء بالعربية:** [README_AR.md](README_AR.md)
+
 A modern cross-platform Flutter marketplace application that enables users to buy, sell, and discover products and services across multiple categories. Designed with scalability and flexibility in mind, the application supports everything from vehicles and real estate to jobs, electronics, services, and commercial showrooms through a clean, responsive, and feature-rich user experience.
 
 The project demonstrates advanced Flutter UI development, dynamic category management, reusable component architecture, interactive maps, real-time communication, and responsive layouts suitable for large-scale marketplace platforms.
