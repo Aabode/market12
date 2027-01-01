@@ -1,6 +1,7 @@
 import 'package:classified_marketplace_demo/core/error/app_error.dart';
 import 'package:classified_marketplace_demo/core/validation/user_input_validator.dart';
 import 'package:classified_marketplace_demo/data/local/public_marketplace_cache.dart';
+import 'package:classified_marketplace_demo/models/advertisement.dart';
 import 'package:classified_marketplace_demo/services/network_service.dart';
 import 'package:classified_marketplace_demo/services/public_category_cache.dart';
 import 'package:classified_marketplace_demo/services/supabase_service.dart';
@@ -51,6 +52,10 @@ class MarketplaceRepository {
     String? categoryId,
     num? minPrice,
     num? maxPrice,
+    String? provinceId,
+    int? cityId,
+    String? condition,
+    DateTime? postedAfter,
     String? status = 'approved',
     String? ownerId,
     int page = 1,
@@ -70,18 +75,96 @@ class MarketplaceRepository {
         'p_category_id': categoryId,
       if (minPrice != null) 'p_min_price': minPrice,
       if (maxPrice != null) 'p_max_price': maxPrice,
+      if (provinceId != null && provinceId.isNotEmpty)
+        'p_province_id': provinceId,
+      if (cityId != null) 'p_city_id': cityId,
+      if (condition != null && condition.isNotEmpty)
+        'p_condition': condition,
+      if (postedAfter != null)
+        'p_posted_after': postedAfter.toUtc().toIso8601String(),
       if (status != null) 'p_status': status,
       if (ownerId != null && ownerId.isNotEmpty) 'p_owner_id': ownerId,
     };
     final result = await _request(
-      () => _client.rpc(
-        'search_advertisements',
-        params: params,
-      ),
+      () => _client.rpc('search_advertisements_v2', params: params),
     );
     if (result is Map<String, dynamic>) return result;
     if (result is Map) return Map<String, dynamic>.from(result);
     throw StateError('Unexpected search response from Supabase.');
+  }
+
+  /// Creates a pending advertisement. PostgreSQL remains authoritative for
+  /// ownership, category, location, validation, and moderation state.
+  Future<String> createAdvertisement({
+    required String categoryId,
+    required String title,
+    required String provinceId,
+    required String condition,
+    String? description,
+    String? cityId,
+    num? price,
+  }) async {
+    final user = _currentUser;
+    UserInputValidator.requireUuid(categoryId, 'category');
+    final cleanTitle = UserInputValidator.requiredText(
+      title,
+      field: 'Title',
+      maxLength: 120,
+    );
+    if (cleanTitle.length < 3) {
+      throw const AppError('Title must contain at least 3 characters.',
+          code: 'invalid_input');
+    }
+    final cleanProvince = UserInputValidator.requiredText(
+      provinceId,
+      field: 'Province',
+      maxLength: 80,
+    );
+    final cleanDescription = UserInputValidator.optionalText(
+      description,
+      field: 'Description',
+      maxLength: 10000,
+    );
+    if (price != null && price < 0) {
+      throw const AppError('Price cannot be negative.', code: 'invalid_input');
+    }
+    const allowedConditions = <String>{
+      'new',
+      'used',
+      'refurbished',
+      'not_applicable',
+    };
+    if (!allowedConditions.contains(condition)) {
+      throw const AppError('Choose a valid condition.', code: 'invalid_input');
+    }
+    final parsedCityId = cityId == null || cityId.isEmpty
+        ? null
+        : int.tryParse(cityId);
+    if (cityId != null && cityId.isNotEmpty && parsedCityId == null) {
+      throw const AppError('Choose a valid city.', code: 'invalid_input');
+    }
+    final rows = await _request(
+      () => _client
+          .from('advertisements')
+          .insert(<String, dynamic>{
+            'owner_id': user.id,
+            'category_id': categoryId,
+            'title': cleanTitle,
+            'description': cleanDescription,
+            'price': price,
+            'currency': 'AFN',
+            'condition': condition,
+            'province_id': cleanProvince,
+            'city_id': parsedCityId,
+            'status': 'pending',
+          })
+          .select('id'),
+    );
+    if (rows.isEmpty || rows.first['id'] == null) {
+      throw const AppError('The advertisement could not be created.');
+    }
+    await publicCache.clear();
+    return rows.first['id'].toString();
   }
 
   Future<List<Map<String, dynamic>>> fetchCategories({
@@ -157,6 +240,50 @@ class MarketplaceRepository {
     return rows.map((row) => Map<String, dynamic>.from(row)).toList();
   }
 
+  Future<List<Advertisement>> fetchFavoriteAdvertisements() async {
+    final user = _currentUser;
+    final rows = await _request(
+      () => _client
+          .from('favorites')
+          .select('advertisements(*)')
+          .eq('user_id', user.id)
+          .order('created_at', ascending: false),
+    );
+    final advertisements = <Advertisement>[];
+    for (final row in rows) {
+      final advertisement = row['advertisements'];
+      if (advertisement is Map) {
+        advertisements.add(
+          Advertisement.fromJson(Map<String, dynamic>.from(advertisement)),
+        );
+      }
+    }
+    return advertisements;
+  }
+
+  Future<bool> isFavorite(String advertisementId) async {
+    UserInputValidator.requireUuid(advertisementId, 'advertisement');
+    final user = _currentUser;
+    final row = await _request(
+      () => _client
+          .from('favorites')
+          .select('id')
+          .eq('user_id', user.id)
+          .eq('advertisement_id', advertisementId)
+          .maybeSingle(),
+    );
+    return row != null;
+  }
+
+  Future<bool> toggleFavorite(String advertisementId) async {
+    if (await isFavorite(advertisementId)) {
+      await removeFavorite(advertisementId);
+      return false;
+    }
+    await addFavorite(advertisementId);
+    return true;
+  }
+
   Future<void> addFavorite(String advertisementId) async {
     UserInputValidator.requireUuid(advertisementId, 'advertisement');
     final user = _currentUser;
@@ -196,7 +323,7 @@ class MarketplaceRepository {
     final rows = await _request(
       () => _client
           .from('conversations')
-          .select()
+          .select('*, advertisements(title)')
           .or('buyer_id.eq.${user.id},seller_id.eq.${user.id}')
           .order('updated_at', ascending: false),
     );

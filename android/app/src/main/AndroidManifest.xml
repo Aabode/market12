@@ -4,7 +4,7 @@
     <application
         android:label="Afghan Bazar"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_afghan_bazar"
         android:allowBackup="false"
         android:supportsRtl="true">
         <activity

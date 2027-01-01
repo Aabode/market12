@@ -2,6 +2,8 @@ import 'package:classified_marketplace_demo/utils/app_images.dart';
 import 'package:classified_marketplace_demo/utils/responsive_sizes.dart';
 import 'package:classified_marketplace_demo/views/screens/create%20ad/category/category.dart';
 import 'package:classified_marketplace_demo/modules/my_ads/my_ads_screen.dart';
+import 'package:classified_marketplace_demo/modules/favorites/favorites_screen.dart';
+import 'package:classified_marketplace_demo/modules/messages/conversation_screens.dart';
 import 'package:classified_marketplace_demo/views/screens/profile/account_deletion_screen.dart';
 import 'package:classified_marketplace_demo/views/screens/profile/privacy_policy_screen.dart';
 import 'package:classified_marketplace_demo/views/screens/profile/components/language_settings.dart';
@@ -88,10 +90,18 @@ class ProfileSettings extends StatelessWidget {
                       );
                       break;
                     case 2:
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const FavoritesScreen()),
+                      );
                       break;
                     case 3:
                       break;
                     case 4:
+                      Navigator.push(
+                        context,
+                        BottomToTopTransition(const ConversationListScreen()),
+                      );
                       break;
                     case 5:
                       // Navigator.push(context,

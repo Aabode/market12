@@ -3,6 +3,7 @@ class AppRouteNames {
   const AppRouteNames._();
 
   static const onboarding = '/onboarding';
+  static const splash = '/splash';
   static const home = '/home';
   static const categories = '/categories';
   static const createAdCategory = '/create-ad/category';

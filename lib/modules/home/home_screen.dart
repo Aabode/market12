@@ -1,5 +1,6 @@
 import 'package:classified_marketplace_demo/controllers/home_controller.dart';
 import 'package:classified_marketplace_demo/modules/home/advertisement_details_screen.dart';
+import 'package:classified_marketplace_demo/modules/home/search_filters_sheet.dart';
 import 'package:classified_marketplace_demo/core/presentation/marketplace_presenter.dart';
 import 'package:classified_marketplace_demo/core/state/async_status.dart';
 import 'package:classified_marketplace_demo/data/repositories/marketplace_repository.dart';
@@ -53,6 +54,34 @@ class _HomeScreenState extends State<HomeScreen> {
   String _languageCode() =>
       Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
 
+  Future<void> _openFilters() async {
+    final filters = await showModalBottomSheet<HomeSearchFilters>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SearchFiltersSheet(
+        initial: HomeSearchFilters(
+          minPrice: _controller.minPrice,
+          maxPrice: _controller.maxPrice,
+          provinceId: _controller.provinceId,
+          cityId: _controller.cityId,
+          condition: _controller.condition,
+          postedAfter: _controller.postedAfter,
+          sort: _controller.sort,
+        ),
+      ),
+    );
+    if (filters == null || !mounted) return;
+    _controller.applyFilters(
+      minimumPrice: filters.minPrice,
+      maximumPrice: filters.maxPrice,
+      selectedProvinceId: filters.provinceId,
+      selectedCityId: filters.cityId,
+      selectedCondition: filters.condition,
+      selectedPostedAfter: filters.postedAfter,
+      selectedSort: filters.sort,
+    );
+  }
+
   Map<String, String> _categoriesById() {
     final language = _languageCode();
     return <String, String>{
@@ -70,8 +99,12 @@ class _HomeScreenState extends State<HomeScreen> {
       categoriesById,
     );
     final created = MarketplacePresenter.date(advertisement.createdAt);
+    final province = advertisement.provinceNameFor(_languageCode());
+    final city = advertisement.cityNameFor(_languageCode());
     return <String>[
       if (category.isNotEmpty) category,
+      if (province != null)
+        city == null ? province : '$province, $city',
       if (created.isNotEmpty) created,
       if (advertisement.isFeatured) 'Featured',
     ];
@@ -173,6 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
         for (final advertisement in advertisements) ...[
           MarketplaceCard(
             image: MarketplacePresenter.imageUrl(advertisement),
+            imagePath: advertisement.imagePath,
             title: advertisement.displayTitle,
             price: advertisement.price == null
                 ? null
@@ -221,10 +255,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     32,
                   ),
                   children: [
-                    AppSearchField(
-                      controller: _searchController,
-                      onChanged: _controller.onQueryChanged,
-                      onSubmitted: _controller.search,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AppSearchField(
+                            controller: _searchController,
+                            onChanged: _controller.onQueryChanged,
+                            onSubmitted: _controller.search,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: _openFilters,
+                          tooltip: 'Filters',
+                          icon: const Icon(Icons.tune),
+                        ),
+                      ],
                     ),
                     if (_controller.advertisementsFromCache.value ||
                         _controller.categoriesFromCache.value) ...[

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../localization/app_localization.dart';
+import '../../services/image_service.dart';
 import '../../theme/app_theme.dart';
 import 'app_image.dart';
 import 'custom_text.dart';
 
 class MarketplaceCard extends StatelessWidget {
   final String? image;
+  final String? imagePath;
   final String title;
   final String? price;
   final List<String> metadata;
@@ -16,6 +19,7 @@ class MarketplaceCard extends StatelessWidget {
   const MarketplaceCard({
     super.key,
     required this.image,
+    this.imagePath,
     required this.title,
     this.price,
     this.metadata = const <String>[],
@@ -57,24 +61,18 @@ class MarketplaceCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: image == null || image!.isEmpty
-                  ? Container(
-                      color: scheme.primaryContainer,
-                      child: Icon(
-                        Icons.image_outlined,
-                        size: 36,
-                        color: scheme.onPrimaryContainer,
-                      ),
-                    )
-                  : AppImage(
-                      image!,
-                      width: double.infinity,
-                      height: double.infinity,
-                      fit: BoxFit.cover,
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(AppRadius.lg),
-                      ),
-                    ),
+              child: _MarketplaceCardImage(
+                image: image,
+                imagePath: imagePath,
+                placeholder: Container(
+                  color: scheme.primaryContainer,
+                  child: Icon(
+                    Icons.image_outlined,
+                    size: 36,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                ),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
@@ -117,6 +115,85 @@ class MarketplaceCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _MarketplaceCardImage extends StatefulWidget {
+  const _MarketplaceCardImage({
+    required this.image,
+    required this.imagePath,
+    required this.placeholder,
+  });
+
+  final String? image;
+  final String? imagePath;
+  final Widget placeholder;
+
+  @override
+  State<_MarketplaceCardImage> createState() => _MarketplaceCardImageState();
+}
+
+class _MarketplaceCardImageState extends State<_MarketplaceCardImage> {
+  Future<String>? _signedUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(covariant _MarketplaceCardImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imagePath != widget.imagePath) _resolve();
+  }
+
+  void _resolve() {
+    final path = widget.imagePath;
+    if (widget.image == null &&
+        path != null &&
+        Get.isRegistered<ImageService>()) {
+      _signedUrl = Get.find<ImageService>().getAdvertisementImageSignedUrl(path);
+    } else {
+      _signedUrl = null;
+    }
+  }
+
+  Widget _render(String? url) {
+    if (url == null || url.isEmpty) return widget.placeholder;
+    return AppImage(
+      url,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(AppRadius.lg),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final directUrl = widget.image;
+    if (directUrl != null && directUrl.isNotEmpty) return _render(directUrl);
+    final signedUrl = _signedUrl;
+    if (signedUrl == null) return widget.placeholder;
+    return FutureBuilder<String>(
+      future: signedUrl,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) return widget.placeholder;
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(
+            child: SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          );
+        }
+        return _render(snapshot.data);
+      },
     );
   }
 }

@@ -24,6 +24,7 @@ Core migrations:
    public-envelope Realtime model)
 7. `20270101000600_security_privacy.sql`
 8. `20270101000700_admin_moderation.sql`
+9. `20270101000800_advertisement_location_categories.sql`
 
 Migration `20270101000600` is the security/privacy hardening increment. It can
 also be applied after the core migrations when the provisional Realtime
@@ -76,9 +77,14 @@ The original location migration remains compatible with the location screen:
 are not deleted or rewritten.
 
 No city rows are seeded or synthesized. Administrators must import verified
-city data and set `is_verified = true`. Advertisement location persistence and
-advertisement location filtering are intentionally not added in this schema-first
-step; they require a separate schema decision and an explicit product request.
+city data and set `is_verified = true`. Migration `20270101000800` adds
+advertisement province/city and condition fields, validates city/province
+matches, indexes those filters, and seeds the initial localized category set.
+New advertisements require an active province; cities remain optional until
+verified city data has been maintained by an administrator.
+The search response includes translated province/city names and the first
+private image path; the Android client requests short-lived signed URLs through
+Storage RLS rather than storing public image URLs.
 
 ## Security model
 
@@ -183,11 +189,11 @@ RLS policies. There is no administrator UI in the Flutter app for this task.
 
 ## Search, pagination, caching, and Realtime
 
-`search_advertisements` is a security-invoker RPC with full-text search,
-category/price/status/owner filters, bounded page size (maximum 50), and RLS
-enforcement. Indexes cover status/creation, category, price, owner, and the GIN
-full-text vector. Location selection remains in `user_locations`; advertisements
-do not have location filters in this schema-first step.
+`search_advertisements` is retained for compatibility. The client uses
+`search_advertisements_v2`, a security-invoker RPC with full-text
+search/category/price/location/condition/date/status/owner filters, bounded
+page size (maximum 50), newest/price sorting, and RLS enforcement. Indexes
+cover the commonly filtered fields and the GIN full-text vector.
 
 `PublicCategoryCache` caches only active public categories for five minutes.
 Public search caching is limited to approved results, hashes raw search text in

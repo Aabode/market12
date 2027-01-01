@@ -7,6 +7,7 @@ class Category {
   final String? namePashto;
   final String? nameEnglish;
   final String? description;
+  final String? icon;
   final bool isActive;
   final int sortOrder;
 
@@ -19,6 +20,7 @@ class Category {
     this.namePashto,
     this.nameEnglish,
     this.description,
+    this.icon,
     this.isActive = true,
     this.sortOrder = 0,
   });
@@ -33,6 +35,7 @@ class Category {
       namePashto: json['name_pashto']?.toString(),
       nameEnglish: json['name_english']?.toString(),
       description: json['description']?.toString(),
+      icon: json['icon']?.toString(),
       isActive: json['is_active'] as bool? ?? true,
       sortOrder: json['sort_order'] is int
           ? json['sort_order'] as int
@@ -49,6 +52,7 @@ class Category {
         'name_pashto': namePashto,
         'name_english': nameEnglish,
         'description': description,
+        'icon': icon,
         'is_active': isActive,
         'sort_order': sortOrder,
       };

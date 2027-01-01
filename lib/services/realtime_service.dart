@@ -117,13 +117,7 @@ class RealtimeService {
 
   RealtimeChannel _newChannel(String scope, String id) {
     _channelSequence += 1;
-    return _client.channel(
-      '$scope:${id.toLowerCase()}:${_channelSequence}',
-      opts: const RealtimeChannelConfig(
-        private: false,
-        enabled: false,
-      ),
-    );
+    return _client.channel('$scope:${id.toLowerCase()}:${_channelSequence}');
   }
 
   void _subscribe(

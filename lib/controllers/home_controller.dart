@@ -14,6 +14,10 @@ import 'package:get/get.dart';
 class HomeController extends GetxController {
   HomeController({MarketplaceRepository? repository})
       : _providedRepository = repository {
+    final initialCategory = Get.arguments;
+    if (initialCategory is String && initialCategory.isNotEmpty) {
+      categoryId.value = initialCategory;
+    }
     unawaited(initialize());
   }
 
@@ -23,6 +27,13 @@ class HomeController extends GetxController {
   final RxList<Category> categories = <Category>[].obs;
   final RxString query = ''.obs;
   final Rx<String?> categoryId = Rx<String?>(null);
+  num? minPrice;
+  num? maxPrice;
+  String? provinceId;
+  int? cityId;
+  String? condition;
+  DateTime? postedAfter;
+  String sort = 'newest';
   final Rx<AsyncStatus> advertisementStatus = AsyncStatus.loading.obs;
   final RxBool categoriesLoading = false.obs;
   final Rx<String?> advertisementError = Rx<String?>(null);
@@ -113,7 +124,14 @@ class HomeController extends GetxController {
       final result = await repository.searchAdvertisementResultWithCache(
         query: search.isEmpty ? null : search,
         categoryId: categoryId.value,
-        pageSize: 50,
+        minPrice: minPrice,
+        maxPrice: maxPrice,
+        provinceId: provinceId,
+        cityId: cityId,
+        condition: condition,
+        postedAfter: postedAfter,
+        pageSize: 20,
+        sort: sort,
         forceRefresh: forceRefresh,
       );
       if (request != _requestSequence) return;
@@ -148,6 +166,25 @@ class HomeController extends GetxController {
 
   void selectCategory(String? id) {
     categoryId.value = id;
+    unawaited(loadAdvertisements());
+  }
+
+  void applyFilters({
+    num? minimumPrice,
+    num? maximumPrice,
+    String? selectedProvinceId,
+    int? selectedCityId,
+    String? selectedCondition,
+    DateTime? selectedPostedAfter,
+    required String selectedSort,
+  }) {
+    minPrice = minimumPrice;
+    maxPrice = maximumPrice;
+    provinceId = selectedProvinceId;
+    cityId = selectedCityId;
+    condition = selectedCondition;
+    postedAfter = selectedPostedAfter;
+    sort = selectedSort;
     unawaited(loadAdvertisements());
   }
 

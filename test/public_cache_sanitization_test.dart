@@ -18,6 +18,10 @@ class _FakeMarketplaceRepository extends MarketplaceRepository {
     String? categoryId,
     num? minPrice,
     num? maxPrice,
+    String? provinceId,
+    int? cityId,
+    String? condition,
+    DateTime? postedAfter,
     String? status = 'approved',
     String? ownerId,
     int page = 1,
@@ -43,6 +47,8 @@ void main() {
           'owner_id': '11111111-1111-4111-8111-111111111111',
           'title': 'Legacy public ad',
           'status': 'approved',
+          'image_path':
+              'advertisements/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/photo.jpg',
           'image': 'https://signed.example/legacy-image',
           'url': 'https://signed.example/legacy-alias',
           'signed_url': 'https://signed.example/legacy-signed',
@@ -63,6 +69,8 @@ void main() {
             'owner_id': '11111111-1111-4111-8111-111111111111',
             'title': 'Fresh public ad',
             'status': 'approved',
+            'image_path':
+                'advertisements/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/photo.jpg',
             'image_url': 'https://signed.example/fresh-image',
             'moderation_note': null,
           },
@@ -92,6 +100,7 @@ void main() {
       ]) {
         expect(item.containsKey(sensitiveKey), isFalse, reason: sensitiveKey);
       }
+      expect(item['image_path'], isA<String>());
       expect(preferences.getString('unrelated_preference'), 'keep');
     }
 

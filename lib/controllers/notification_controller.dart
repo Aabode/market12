@@ -7,6 +7,7 @@ import 'package:classified_marketplace_demo/data/repositories/marketplace_reposi
 import 'package:classified_marketplace_demo/models/app_notification.dart';
 import 'package:classified_marketplace_demo/services/app_error_handler.dart';
 import 'package:classified_marketplace_demo/services/auth_service.dart';
+import 'package:classified_marketplace_demo/services/realtime_service.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -30,6 +31,8 @@ class NotificationController extends GetxController {
 
   StreamSubscription<AuthState>? _authSubscription;
   StreamSubscription<void>? _retrySubscription;
+  RealtimeSubscription? _realtimeSubscription;
+  String? _realtimeUserId;
   int _requestSequence = 0;
   final Map<String, DateTime> _readAtOverrides = <String, DateTime>{};
 
@@ -97,6 +100,7 @@ class NotificationController extends GetxController {
     }
 
     if (auth != null && userId == null) {
+      _replaceRealtimeSubscription(null);
       notifications.value = <AppNotification>[];
       _readAtOverrides.clear();
       loading.value = false;
@@ -104,6 +108,7 @@ class NotificationController extends GetxController {
       return;
     }
 
+    _replaceRealtimeSubscription(userId);
     final repository = _repository;
     if (repository == null) {
       loading.value = false;
@@ -177,11 +182,43 @@ class NotificationController extends GetxController {
     }
   }
 
+  void _replaceRealtimeSubscription(String? userId) {
+    if (_realtimeUserId == userId &&
+        (userId == null || _realtimeSubscription != null)) {
+      return;
+    }
+    final previous = _realtimeSubscription;
+    _realtimeSubscription = null;
+    _realtimeUserId = userId;
+    if (previous != null) unawaited(previous.dispose());
+    if (userId == null || !Get.isRegistered<RealtimeService>()) return;
+    try {
+      _realtimeSubscription =
+          Get.find<RealtimeService>().subscribeToNotifications(
+        userId: userId,
+        onNotification: (_) => unawaited(loadNotifications()),
+        onError: (error) {
+          this.error.value = AppErrorHandler.from(
+            error,
+            fallback: 'Live notifications are temporarily unavailable.',
+          ).message;
+        },
+      );
+    } on Object catch (error) {
+      this.error.value = AppErrorHandler.from(
+        error,
+        fallback: 'Live notifications are temporarily unavailable.',
+      ).message;
+    }
+  }
+
   @override
   void onClose() {
     _requestSequence++;
     _retrySubscription?.cancel();
     unawaited(_authSubscription?.cancel());
+    final subscription = _realtimeSubscription;
+    if (subscription != null) unawaited(subscription.dispose());
     super.onClose();
   }
 }

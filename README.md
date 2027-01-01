@@ -88,14 +88,12 @@ The project demonstrates advanced Flutter UI development, dynamic category manag
 * **State Management:** GetX
 * **Backend:** Supabase (PostgreSQL, Auth, private Storage, and Realtime)
 * **Networking:** supabase_flutter
-* **Maps:** Google Maps Flutter
 * **Local Storage:** SharedPreferences for UI preferences; flutter_secure_storage 11.x for auth sessions and PKCE (Android API 24+, backup disabled)
-* **Communication:** url_launcher
 
 The province/city selector keeps the existing location schema (`provinces.id`
-text and `cities.id` bigint identity). It does not seed cities or add
-advertisement location persistence/filtering without a separate schema decision
-and an explicit product request.
+text and `cities.id` bigint identity). Verified cities are maintained by
+administrators; advertisement location and filters are stored through the
+latest Supabase migration.
 
 See [the Supabase backend guide](supabase/README.md) for migrations, client configuration, security, and Realtime lifecycle notes.
 
@@ -156,9 +154,9 @@ and `views` import paths remain as compatibility exports where needed.
 ### Installation
 
 ```bash
-git clone https://github.com/abdulsaboor009/classified-marketplace-demo.git
+git clone https://github.com/Aabode/market12.git
 
-cd classified-marketplace-demo
+cd market12
 
 flutter pub get
 

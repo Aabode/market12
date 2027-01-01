@@ -36,6 +36,15 @@ void main() {
     expect(await cache.readSearch(key), isNull);
   });
 
+  test('search cache keys vary with public filters', () {
+    final kabul = PublicMarketplaceCache.searchKey(provinceId: 'kabul');
+    final herat = PublicMarketplaceCache.searchKey(provinceId: 'herat');
+    final used = PublicMarketplaceCache.searchKey(condition: 'used');
+
+    expect(kabul, isNot(herat));
+    expect(kabul, isNot(used));
+  });
+
   test('public cache cannot read or overwrite arbitrary preferences', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'private_profile': 'do not expose',

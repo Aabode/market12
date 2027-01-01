@@ -1,111 +1,101 @@
-import 'package:classified_marketplace_demo/controllers/create_ad_select_category_controller.dart';
-import 'package:classified_marketplace_demo/modules/create_ad/category_catalog.dart';
-import 'package:classified_marketplace_demo/routes/route_names.dart';
-import 'package:classified_marketplace_demo/views/widgets/sizedbox_extention.dart';
+import 'package:classified_marketplace_demo/data/repositories/marketplace_repository.dart';
+import 'package:classified_marketplace_demo/data/repositories/marketplace_repository_typed.dart';
+import 'package:classified_marketplace_demo/localization/app_localization.dart';
+import 'package:classified_marketplace_demo/models/category.dart';
+import 'package:classified_marketplace_demo/modules/create_ad/create_advertisement_screen.dart';
+import 'package:classified_marketplace_demo/views/widgets/app_state_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../utils/app_font_sizes.dart';
-import '../../../../utils/app_font_weights.dart';
-import '../../../../utils/responsive_sizes.dart';
-import '../../../widgets/custom_text.dart';
 
-class CreateAdCategoryScreen extends StatelessWidget {
+class CreateAdCategoryScreen extends StatefulWidget {
   const CreateAdCategoryScreen({super.key});
 
   @override
+  State<CreateAdCategoryScreen> createState() => _CreateAdCategoryScreenState();
+}
+
+class _CreateAdCategoryScreenState extends State<CreateAdCategoryScreen> {
+  late Future<List<Category>> _categories;
+
+  @override
+  void initState() {
+    super.initState();
+    _categories = _loadCategories();
+  }
+
+  Future<List<Category>> _loadCategories() async {
+    final repository = Get.find<MarketplaceRepository>();
+    final result = await repository.fetchCategoryModelsWithCache();
+    return result.value;
+  }
+
+  static const Map<String, IconData> _icons = <String, IconData>{
+    'directions_car': Icons.directions_car_outlined,
+    'smartphone': Icons.smartphone,
+    'devices': Icons.devices_outlined,
+    'computer': Icons.computer_outlined,
+    'chair': Icons.chair_outlined,
+    'checkroom': Icons.checkroom,
+    'home': Icons.home_outlined,
+    'work': Icons.work_outline,
+    'handyman': Icons.handyman,
+    'agriculture': Icons.agriculture,
+    'pets': Icons.pets,
+    'sports_soccer': Icons.sports_soccer,
+  };
+
+  @override
   Widget build(BuildContext context) {
-    final controller = Get.isRegistered<CreateAddSelectCategoryController>()
-        ? Get.find<CreateAddSelectCategoryController>()
-        : Get.put(CreateAddSelectCategoryController(), permanent: true);
+    final language =
+        Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: screenPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              50.height,
-              Transform.translate(
-                offset: Offset(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? ResponsiveSize.w * 8
-                      : -ResponsiveSize.w * 8,
-                  0,
-                ),
-                child: IconButton(
-                  onPressed: () {
-                    Get.back();
-                  },
-                  icon: Icon(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? Icons.arrow_forward_rounded
-                        : Icons.arrow_back_rounded,
-                    size: ResponsiveSize.h * 22,
-                    color: Theme.of(context).colorScheme.onSurface,
+      appBar: AppBar(
+        title: Text(AppLocalization.translate('Create advertisement', context)),
+      ),
+      body: FutureBuilder<List<Category>>(
+        future: _categories,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const AppStateView(state: AppViewState.loading);
+          }
+          if (snapshot.hasError) {
+            return AppStateView(
+              state: AppViewState.error,
+              message: snapshot.error.toString(),
+              onRetry: () => setState(() => _categories = _loadCategories()),
+            );
+          }
+          final categories = snapshot.data ?? const <Category>[];
+          if (categories.isEmpty) {
+            return const AppStateView(
+              state: AppViewState.empty,
+              title: 'No categories',
+              message: 'Categories are not available yet.',
+            );
+          }
+          return ListView.separated(
+            padding: const EdgeInsets.all(16),
+            itemCount: categories.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              return Card(
+                child: ListTile(
+                  leading: Icon(
+                    _icons[category.icon] ?? Icons.category_outlined,
+                    color: scheme.primary,
+                  ),
+                  title: Text(category.nameFor(language)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Get.to<void>(
+                    () => CreateAdvertisementScreen(category: category),
                   ),
                 ),
-              ),
-              20.height,
-              TextWidget(
-                text: 'What are you listing?',
-                color: Theme.of(context).colorScheme.onSurface,
-                fontSize: AppFontSize.largetitle,
-                fontWeight: AppFontweight.semi_bold.font,
-              ),
-              TextWidget(
-                textAlign: TextAlign.start,
-                text: 'Choose the category that your ad fits into.',
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontSize: AppFontSize.discription,
-                fontWeight: AppFontweight.normal.font,
-              ),
-              20.height,
-              ...List.generate(
-                CreateAdCategoriesList.categoryList.length,
-                (index) => InkWell(
-                  onTap: () {
-                    controller.selectCategory(
-                      CreateAdCategoriesList.categoryList[index].title,
-                    );
-                    Get.toNamed(
-                      AppRouteNames.createAdSubCategory,
-                      arguments:
-                          CreateAdCategoriesList.categoryList[index].categoryList,
-                    );
-                  },
-                  child: Container(
-                    height: ResponsiveSize.h * 40,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        top: index == 0
-                            ? const BorderSide(
-                                color: Colors.transparent,
-                                width: 0,
-                              )
-                            : BorderSide(
-                                color: Theme.of(context).colorScheme.outlineVariant,
-                                width: 1,
-                              ),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        TextWidget(
-                          text:
-                              CreateAdCategoriesList.categoryList[index].title,
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontSize: AppFontSize.title,
-                          fontWeight: AppFontweight.normal.font,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+              );
+            },
+          );
+        },
       ),
     );
   }

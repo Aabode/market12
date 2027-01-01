@@ -1,6 +1,7 @@
 import 'package:classified_marketplace_demo/bindings/app_bindings.dart';
 import 'package:classified_marketplace_demo/modules/my_ads/my_ads_screen.dart';
 import 'package:classified_marketplace_demo/modules/notifications/notification_screen.dart';
+import 'package:classified_marketplace_demo/modules/splash/splash_screen.dart';
 import 'package:classified_marketplace_demo/routes/route_names.dart';
 import 'package:classified_marketplace_demo/views/screens/authentication/auth_screen.dart';
 import 'package:classified_marketplace_demo/views/screens/authentication/onboarding.dart';
@@ -23,9 +24,13 @@ import 'package:get/get.dart';
 class AppRoutes {
   const AppRoutes._();
 
-  static const initial = AppRouteNames.onboarding;
+  static const initial = AppRouteNames.splash;
 
   static final List<GetPage> pages = <GetPage>[
+    GetPage(
+      name: AppRouteNames.splash,
+      page: () => const SplashScreen(),
+    ),
     GetPage(
       name: AppRouteNames.onboarding,
       page: () => const OnboardingScreen(),

@@ -2,18 +2,18 @@
 
 > **تاريخ إعداد هذا الملف:** 2027-01-01
 >
-> **الفرع:** `arena/2f0a3ecd-market12`
+> **الفرع:** `copilot/afghan-bazar-implementation`
 >
 > **حالة التغييرات:** غير مُثبتة في commit حتى الآن.
 >
-> هذا الملف سجل حالة، وليس شهادة اكتمال المشروع. يميّز بين **كتابة الكود** و**تحقق PGlite من PostgreSQL** و**اختبارات Flutter/Supabase التي لم تُنفذ بعد**.
+> هذا الملف سجل حالة، وليس شهادة اكتمال المشروع. الإضافات الأحدث على Flutter وmigration 008 لم تُختبر بعد.
 
 ## 1. ملخص الحالة
 
 ### تم تنفيذه في الكود
 
 - إعادة هيكلة كبيرة لطبقة Flutter/Dart وواجهات Marketplace وAuth والملف الشخصي والمواقع واللغة والسمة.
-- إضافة backend Supabase/PostgreSQL عبر ثماني migrations، مع RLS وStorage وRealtime وSecurity وPrivacy وAdmin/Moderation.
+- إضافة backend Supabase/PostgreSQL عبر تسع migrations، مع RLS وStorage وRealtime وSecurity وPrivacy وAdmin/Moderation.
 - إضافة وحدة إدارة المدراء في الـ backend فقط؛ **لم تُطلب واجهة Flutter Admin**.
 - إضافة اختبارات Dart/Widget جديدة أو معدلة، لكنها **لم تُشغّل** لأن Flutter/Dart SDK غير متاح هنا.
 
@@ -30,6 +30,14 @@
 - تطبيق migrations على مشروع Supabase حقيقي واختبار Auth/Storage/Realtime هناك.
 - إكمال Requirement 9 للتخزين المؤقت والتحقق من اختباره.
 - تحديث `pubspec.lock` بعد توافر Flutter.
+
+### 2.10 تحسينات بعد التدقيق
+
+- أضيفت migration `20270101000800` لحقول موقع الإعلان والحالة، فهارس البحث، وتصنيفات أولية مترجمة؛ لا تتم إضافة مدن غير موثقة.
+- أضيفت شاشة نشر إعلان بحالة `pending` مع فئة وولاية ومدينة موثقة، ضغط صور حتى خمس صور، وإعادة ترتيبها.
+- رُبطت شاشة الفئات بالبيانات النشطة في Supabase، وأضيفت فلاتر السعر والموقع والحالة وتاريخ النشر والترتيب. البحث يعيد أسماء المواقع المترجمة ومسار الصورة الأولى، ويطلب التطبيق رابطًا موقّعًا من Storage.
+- أضيفت شاشة Splash تتحقق من جلسة Supabase، وضُبط Android application ID إلى `com.aabode.afghanbazar` وأيقونة سوق بألوان أفغانستان.
+- هذه الإضافات غير مختبرة بعد، ولا تعني اكتمال وظائف المراسلة/المفضلة أو صلاحية APK للنشر.
 
 ---
 
@@ -155,7 +163,7 @@
 
 ## 3. ما تم تنفيذه في Supabase/PostgreSQL
 
-### 3.1 migrations الثمانية
+### 3.1 migrations
 
 | File | المحتوى الرئيسي |
 |---|---|
@@ -167,6 +175,7 @@
 | `20270101000500_realtime_authorization.sql` | نسخة مؤقتة لـ Realtime authorization؛ لها تحذير صريح بشأن public envelope. |
 | `20270101000600_security_privacy.sql` | moderation/report/conversation/message guards، Privacy hardening، وحذف الحساب ذاتي الخدمة. |
 | `20270101000700_admin_moderation.sql` | Admin allowlist كامل، Account Moderations، Admin RLS/RPCs، Disabled Ads، Reports بهدفين، وSuspension guards. |
+| `20270101000800_advertisement_location_categories.sql` | حقول مواقع الإعلانات والحالة، فهارس بحث، وفئات ابتدائية مترجمة. |
 
 ### 3.2 Admin/Moderation backend
 
@@ -202,7 +211,7 @@
 
 تم تشغيل Harnesses مؤقتة تحت `/tmp/market12-pglite`، ونتائجها:
 
-- `check.cjs`: نجحت جميع migrations الثمانية؛ الناتج: **34 provinces، 0 cities، 2 private buckets، 3 Realtime tables**.
+- `check.cjs`: نجحت migrations الثمانية السابقة في PGlite؛ migration 008 لم تُختبر بعد. بيانات المدن لا تزال فارغة عمدًا.
 - `admin_moderation.cjs`: **FAILURES 0**، وتغطية DB Admin، forged JWT denial، Ad moderation، Categories/Locations، Reports، Account suspension/reactivation، وwrite guards.
 - `security.cjs`، `privacy.cjs`، `privacy_extra.cjs`، `privacy_extra2.cjs`، `missing_subject_clean.cjs`، `session_cleanup.cjs`: **FAILURES 0** بعد تصحيح fixtures لاستخدام DB Admin وفصل المستخدمين السلبيين.
 - `behavior.cjs` و`replica_identity.cjs`: exit 0.
@@ -249,7 +258,7 @@
 
 ### 5.3 Supabase الحيّ
 
-- [ ] تطبيق migrations الثمانية على مشروع Supabase المستهدف.
+- [ ] تطبيق migrations التسع على مشروع Supabase المستهدف.
 - [ ] تعيين أول administrator عبر عملية SQL موثوقة فقط.
 - [ ] اختبار Admin RPCs وRLS على المشروع الحيّ.
 - [ ] اختبار Auth ban/session/token revocation عند Suspension.
@@ -294,8 +303,8 @@ flutter test test/architecture_models_test.dart
 ## 7. ملاحظات مهمة ونطاق غير مطلوب
 
 - لا يوجد administrator Flutter UI لأن الطلب كان backend فقط.
-- لم تُبذر المدن؛ هذا قرار schema-first، ويحتاج مديرًا لاستيراد بيانات verified إذا طُلب لاحقًا.
-- لم تُضف persistence/filtering لمواقع الإعلانات؛ يحتاج قرار منتج منفصل.
+- لم تُبذر المدن؛ يجب أن يستورد المدير بيانات verified.
+- migration 008 تضيف persistence/filtering لمواقع الإعلانات، لكنها لم تُطبّق أو تُختبر على Supabase حيّ بعد.
 - Private Realtime channels غير مكتملة؛ Migration 500 provisional.
 - لا توجد live Supabase verification بعد، ولا Flutter analyzer/tests بعد.
 - لا تعتبر هذه الملفات دليلًا على أن المشروع جاهز للإطلاق.

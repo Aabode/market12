@@ -12,13 +12,41 @@ void main() {
       'title': '  Toyota  ',
       'price': '1204.50',
       'image': 'advertisements/owner-1/ad-1/private.jpg',
+      'image_path':
+          'advertisements/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/photo.jpg',
       'created_at': '2027-01-01T00:00:00Z',
     });
 
     expect(advertisement.id, 'ad-1');
     expect(advertisement.price, 1204.5);
     expect(advertisement.imageUrl, isNull);
+    expect(advertisement.imagePath, startsWith('advertisements/'));
     expect(advertisement.createdAt, isNotNull);
+  });
+
+  test('advertisement location and condition survive JSON conversion', () {
+    final advertisement = Advertisement.fromJson(<String, dynamic>{
+      'id': 'ad-1',
+      'owner_id': 'owner-1',
+      'title': 'Local item',
+      'province_id': 'kabul',
+      'city_id': '12',
+      'province_name_fa': 'کابل',
+      'province_name_ps': 'کابل',
+      'province_name_en': 'Kabul',
+      'city_name_en': 'Kabul City',
+      'condition': 'new',
+    });
+
+    expect(advertisement.provinceId, 'kabul');
+    expect(advertisement.cityId, 12);
+    expect(advertisement.condition, 'new');
+    expect(advertisement.provinceNameFor('fa'), 'کابل');
+    expect(advertisement.provinceNameFor('ps'), 'کابل');
+    expect(advertisement.provinceNameFor('en'), 'Kabul');
+    expect(advertisement.cityNameFor('en'), 'Kabul City');
+    expect(advertisement.toJson()['province_id'], 'kabul');
+    expect(advertisement.toJson()['city_id'], 12);
   });
 
   test('search RPC envelope preserves items and pagination', () {

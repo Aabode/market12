@@ -285,10 +285,14 @@ class ImageService {
 
   Future<String> uploadAdvertisementImage(
     String advertisementId,
-    Uint8List source,
-  ) async {
+    Uint8List source, {
+    int position = 0,
+  }) async {
     final user = _currentUser;
     _validateUuid(advertisementId, 'advertisement');
+    if (position < 0 || position >= 5) {
+      throw const ImageServiceException('Invalid advertisement image order.');
+    }
     final ownedAd = await _request(
       () => _client
           .from('advertisements')
@@ -329,6 +333,7 @@ class ImageService {
               'bucket': advertisementBucket,
               'content_type': 'image/jpeg',
               'byte_size': compressed.length,
+              'position': position,
             })
             .select('id'),
       );

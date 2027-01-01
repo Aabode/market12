@@ -1,4 +1,4 @@
-package com.example.classified_marketplace_demo
+package com.aabode.afghanbazar
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.classified_marketplace_demo"
+    namespace = "com.aabode.afghanbazar"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.classified_marketplace_demo"
+        applicationId = "com.aabode.afghanbazar"
         // flutter_secure_storage 11.x requires API 24 or newer. Keep a newer
         // Flutter/plugin minimum when the SDK raises it.
         minSdk = maxOf(flutter.minSdkVersion, 24)
